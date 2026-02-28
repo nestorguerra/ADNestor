@@ -1,0 +1,26 @@
+{
+  "name": "ADNestor - Análisis Genético",
+  "short_name": "ADNestor",
+  "description": "Tu análisis genético personalizado - Nutrición, Deporte, Salud, Farmacogenética, Personalidad y Longevidad",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#ffffff",
+  "orientation": "portrait-primary",
+  "lang": "es",
+  "categories": ["health", "medical", "lifestyle"],
+  "icons": [
+    {
+      "src": "img/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "img/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

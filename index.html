@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, user-scalable=no">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="ADNestor">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="description" content="ADNestor - Tu perfil genético, explicado para humanos">
+
+  <title>ADNestor</title>
+
+  <!-- PWA -->
+  <link rel="manifest" href="manifest.json">
+  <link rel="apple-touch-icon" href="img/icon-192.png">
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <!-- Styles -->
+  <link rel="stylesheet" href="css/style.css">
+
+  <!-- Favicon -->
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🧬</text></svg>">
+</head>
+<body>
+
+  <!-- ============================================================
+       HEADER
+       ============================================================ -->
+  <header class="header">
+    <div class="header-logo">
+      <div class="logo-icon">🧬</div>
+      <h1><span class="brand-adn">ADN</span><span class="brand-estor">estor</span></h1>
+    </div>
+    <div class="header-actions">
+      <button class="header-btn" title="Notificaciones">🔔</button>
+    </div>
+  </header>
+
+  <!-- ============================================================
+       HORIZONTAL TABS
+       ============================================================ -->
+  <div class="tabs-container">
+    <div class="tabs-scroll" id="tabs-scroll">
+      <button class="tab-pill active" data-tab="home">
+        <span class="tab-icon">🏠</span> Inicio
+      </button>
+      <button class="tab-pill" data-tab="nutrition">
+        <span class="tab-icon">🥗</span> Nutrición
+      </button>
+      <button class="tab-pill" data-tab="sport">
+        <span class="tab-icon">🏋️</span> Deporte
+      </button>
+      <button class="tab-pill" data-tab="health">
+        <span class="tab-icon">❤️</span> Salud
+      </button>
+      <button class="tab-pill" data-tab="pharma">
+        <span class="tab-icon">💊</span> Fármacos
+      </button>
+      <button class="tab-pill" data-tab="personality">
+        <span class="tab-icon">🧠</span> Personalidad
+      </button>
+      <button class="tab-pill" data-tab="longevity">
+        <span class="tab-icon">⏳</span> Longevidad
+      </button>
+    </div>
+  </div>
+
+  <!-- ============================================================
+       GREETING + SEARCH (always visible)
+       ============================================================ -->
+  <div class="greeting-section">
+    <div class="greeting-avatar">🧬</div>
+    <div class="greeting-text">
+      <h2 id="greeting-name">¡Hola Nestor!</h2>
+      <p>Tu perfil genético, explicado para humanos</p>
+    </div>
+  </div>
+
+  <div class="search-wrap">
+    <div class="search-bar">
+      <span class="search-icon">🔍</span>
+      <input type="search" id="search-input" placeholder="Busca en tu ADN..." autocomplete="off">
+    </div>
+  </div>
+
+  <!-- ============================================================
+       MAIN CONTENT
+       ============================================================ -->
+  <div class="content">
+
+    <!-- PAGE: HOME -->
+    <div class="page active" id="page-home">
+
+      <!-- Featured APOE card -->
+      <div class="featured-card" id="featured-apoe"></div>
+
+      <!-- Stats strip -->
+      <div class="stats-strip">
+        <div class="stat-card">
+          <div class="stat-value" id="stat-snps">—</div>
+          <div class="stat-label">Marcadores</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value" id="stat-analyzed">—</div>
+          <div class="stat-label">Analizados</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value" id="stat-modules">6</div>
+          <div class="stat-label">Módulos</div>
+        </div>
+      </div>
+
+      <!-- Highlights carousel -->
+      <div class="section-header">
+        <h2>Lo que debes saber</h2>
+      </div>
+      <div id="highlights-home"></div>
+
+      <!-- Module sections on home (carousel cards) -->
+      <div id="home-sections"></div>
+
+    </div>
+
+    <!-- PAGE: MODULE SECTION (dynamic, one per module) -->
+    <div class="page" id="page-module-section"></div>
+
+    <!-- PAGE: TRAIT DETAIL (dynamic) -->
+    <div class="page" id="page-trait-detail"></div>
+
+    <!-- PAGE: MODULES LIST (from bottom nav) -->
+    <div class="page" id="page-modules">
+      <div class="section-header mt-0">
+        <h2>Todos los Módulos</h2>
+      </div>
+      <div id="modules-overview"></div>
+    </div>
+
+    <!-- PAGE: SETTINGS -->
+    <div class="page" id="page-settings">
+      <div class="section-header mt-0">
+        <h2>Configuración</h2>
+      </div>
+
+      <div class="settings-group-title">Tu análisis</div>
+      <div class="settings-group">
+        <div class="settings-item">
+          <div><div class="si-label">Fuente de datos</div><div class="si-desc">Proveedor del test</div></div>
+          <div class="si-value">24Genetics</div>
+        </div>
+        <div class="settings-item">
+          <div><div class="si-label">Build genómico</div><div class="si-desc">Referencia del genoma</div></div>
+          <div class="si-value">GRCh37 (hg19)</div>
+        </div>
+        <div class="settings-item">
+          <div><div class="si-label">Marcadores</div><div class="si-desc">SNPs en tu archivo</div></div>
+          <div class="si-value" id="settings-snps">—</div>
+        </div>
+        <div class="settings-item">
+          <div><div class="si-label">Fecha del test</div><div class="si-desc">Muestra analizada</div></div>
+          <div class="si-value">31 Ago 2019</div>
+        </div>
+      </div>
+
+      <div class="settings-group-title">Base de datos</div>
+      <div class="settings-group">
+        <div class="settings-item">
+          <div><div class="si-label">Variantes analizadas</div><div class="si-desc">SNPs en base de datos curada</div></div>
+          <div class="si-value" id="settings-db-count">—</div>
+        </div>
+        <div class="settings-item">
+          <div><div class="si-label">Fuentes científicas</div><div class="si-desc">Bases de datos consultadas</div></div>
+          <div class="si-value" style="font-size:11px;max-width:140px;text-align:right">ClinVar, CPIC, GWAS, PharmGKB, OMIM</div>
+        </div>
+        <div class="settings-item">
+          <div><div class="si-label">Versión</div><div class="si-desc">ADNestor Engine</div></div>
+          <div class="si-value">v2.0</div>
+        </div>
+      </div>
+
+      <div class="settings-group-title">Acerca de</div>
+      <div class="disclaimer-box">
+        <p><strong>ADNestor</strong> analiza tu ADN contra bases de datos científicas para darte info útil sobre nutrición, deporte, salud y más. Todo explicado sin necesidad de ser médico.</p>
+        <p style="margin-top:10px"><strong>Disclaimer:</strong> Esto es informativo y educativo. No es diagnóstico médico. Habla con tu médico antes de tomar decisiones basadas en estos datos.</p>
+        <p style="margin-top:10px;font-size:11px;color:var(--text-light)">Fuentes: ClinVar (NCBI), CPIC, GWAS Catalog, PharmGKB, OMIM, PGS Catalog</p>
+      </div>
+    </div>
+
+    <!-- PAGE: SEARCH RESULTS -->
+    <div class="page" id="page-search"></div>
+
+  </div>
+
+  <!-- ============================================================
+       BOTTOM NAVIGATION
+       ============================================================ -->
+  <nav class="bottom-nav">
+    <button class="nav-item active" data-page="home">
+      <span class="nav-icon">🏠</span>
+      <span>Inicio</span>
+    </button>
+    <button class="nav-item" data-page="modules">
+      <span class="nav-icon">🧬</span>
+      <span>Módulos</span>
+    </button>
+    <button class="nav-item" data-page="settings">
+      <span class="nav-icon">⚙️</span>
+      <span>Config</span>
+    </button>
+  </nav>
+
+  <!-- ============================================================
+       SCRIPTS
+       ============================================================ -->
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const meta = GENETIC_DATA.metadata;
+      const el1 = document.getElementById('settings-snps');
+      const el2 = document.getElementById('settings-db-count');
+      if (el1) el1.textContent = meta.total_valid_snps.toLocaleString();
+      if (el2) el2.textContent = `${meta.snps_found} variantes`;
+    });
+  </script>
+  <script>
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('sw.js')
+        .then(reg => console.log('SW registrado:', reg.scope))
+        .catch(err => console.log('SW error:', err));
+    }
+  </script>
+</body>
+</html>
