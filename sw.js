@@ -1,5 +1,5 @@
 // ADNestor Service Worker v1.0
-const CACHE_NAME = 'adnestor-v1';
+const CACHE_NAME = 'adnestor-v4';
 const ASSETS = [
   './',
   './index.html',

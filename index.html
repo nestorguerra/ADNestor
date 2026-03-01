@@ -36,7 +36,7 @@
       <h1><span class="brand-adn">ADN</span><span class="brand-estor">estor</span></h1>
     </div>
     <div class="header-actions">
-      <button class="header-btn" title="Notificaciones">🔔</button>
+      <button class="header-btn profile-avatar-btn" title="Mi perfil" onclick="APP.showPage('profile')">NG</button>
     </div>
   </header>
 
@@ -186,6 +186,95 @@
         <p><strong>ADNestor</strong> analiza tu ADN contra bases de datos científicas para darte info útil sobre nutrición, deporte, salud y más. Todo explicado sin necesidad de ser médico.</p>
         <p style="margin-top:10px"><strong>Disclaimer:</strong> Esto es informativo y educativo. No es diagnóstico médico. Habla con tu médico antes de tomar decisiones basadas en estos datos.</p>
         <p style="margin-top:10px;font-size:11px;color:var(--text-light)">Fuentes: ClinVar (NCBI), CPIC, GWAS Catalog, PharmGKB, OMIM, PGS Catalog</p>
+      </div>
+    </div>
+
+    <!-- PAGE: PROFILE -->
+    <div class="page" id="page-profile">
+      <div class="profile-header-card">
+        <div class="profile-avatar-lg">NG</div>
+        <h2 class="profile-name">Nestor Guerra</h2>
+        <p class="profile-sub">Perfil genético desde Agosto 2019</p>
+      </div>
+
+      <div class="settings-group-title">Datos Personales</div>
+      <div class="settings-group">
+        <div class="settings-item">
+          <div><div class="si-label">Nombre</div><div class="si-desc">Titular del test</div></div>
+          <div class="si-value">Nestor Guerra</div>
+        </div>
+        <div class="settings-item">
+          <div><div class="si-label">Fecha del test</div><div class="si-desc">Muestra analizada</div></div>
+          <div class="si-value">31 Ago 2019</div>
+        </div>
+        <div class="settings-item">
+          <div><div class="si-label">Proveedor</div><div class="si-desc">Laboratorio</div></div>
+          <div class="si-value">24Genetics</div>
+        </div>
+        <div class="settings-item">
+          <div><div class="si-label">Marcadores</div><div class="si-desc">SNPs en tu archivo</div></div>
+          <div class="si-value" id="profile-snps">—</div>
+        </div>
+      </div>
+
+      <div class="settings-group-title">Datos Médicos</div>
+      <div class="settings-group">
+        <div class="settings-item">
+          <div><div class="si-label">APOE</div><div class="si-desc">Genotipo apolipoproteína</div></div>
+          <div class="si-value" id="profile-apoe" style="font-weight:700">—</div>
+        </div>
+        <div class="settings-item">
+          <div><div class="si-label">Factor V Leiden</div><div class="si-desc">Riesgo trombótico</div></div>
+          <div class="si-value" id="profile-leiden">—</div>
+        </div>
+        <div class="settings-item">
+          <div><div class="si-label">Hemocromatosis</div><div class="si-desc">Metabolismo del hierro</div></div>
+          <div class="si-value" id="profile-hemocro">—</div>
+        </div>
+        <div class="settings-item">
+          <div><div class="si-label">MTHFR</div><div class="si-desc">Metabolismo del folato</div></div>
+          <div class="si-value" id="profile-mthfr">—</div>
+        </div>
+      </div>
+
+      <div class="settings-group-title">Salud y Bienestar</div>
+      <div class="settings-group">
+        <div class="settings-item">
+          <div><div class="si-label">Cronotipo</div><div class="si-desc">Ritmo circadiano</div></div>
+          <div class="si-value" id="profile-crono">—</div>
+        </div>
+        <div class="settings-item">
+          <div><div class="si-label">Sueño</div><div class="si-desc">Calidad genética</div></div>
+          <div class="si-value" id="profile-sueno">—</div>
+        </div>
+        <div class="settings-item">
+          <div><div class="si-label">Estrés</div><div class="si-desc">Gestión del cortisol</div></div>
+          <div class="si-value" id="profile-estres">—</div>
+        </div>
+        <div class="settings-item">
+          <div><div class="si-label">Longevidad</div><div class="si-desc">Gen FOXO3</div></div>
+          <div class="si-value" id="profile-longevidad">—</div>
+        </div>
+      </div>
+
+      <div class="settings-group-title">Datos Físicos</div>
+      <div class="settings-group">
+        <div class="settings-item">
+          <div><div class="si-label">Tipo de fibra</div><div class="si-desc">Muscular ACTN3</div></div>
+          <div class="si-value" id="profile-fibra">—</div>
+        </div>
+        <div class="settings-item">
+          <div><div class="si-label">Color de ojos</div><div class="si-desc">Predisposición genética</div></div>
+          <div class="si-value" id="profile-ojos">—</div>
+        </div>
+        <div class="settings-item">
+          <div><div class="si-label">Piel</div><div class="si-desc">Pigmentación</div></div>
+          <div class="si-value" id="profile-piel">—</div>
+        </div>
+        <div class="settings-item">
+          <div><div class="si-label">Cafeína</div><div class="si-desc">Metabolismo</div></div>
+          <div class="si-value" id="profile-cafe">—</div>
+        </div>
       </div>
     </div>
 
