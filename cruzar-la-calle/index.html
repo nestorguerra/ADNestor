@@ -1,0 +1,1433 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cruzar la calle</title>
+<meta name="description" content="Guia visual para aprender a cruzar la calle con seguridad: tres angulos de vista y los puntos de riesgo senalados.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Overpass+Mono:wght@600&family=Overpass:wght@600;800&display=swap">
+<style>
+/* ---------- Sistema de color: senaletica vial ---------- */
+:root{
+  --tinta:#131A20;
+  --tinta-2:#4E5A66;
+  --fondo:#EDF1F6;
+  --panel:#FFFFFF;
+  --panel-2:#F5F8FB;
+  --linea:#D2DAE4;
+  --linea-fuerte:#B4C0CE;
+  --senal:#0B4FA0;
+  --senal-tinta:#0B4FA0;
+  --senal-suave:#E2ECFA;
+  --sobre-senal:#FFFFFF;
+  --seguro:#177C46;
+  --seguro-suave:#DEF1E6;
+  --atencion:#B26A00;
+  --atencion-suave:#FBEBD2;
+  --peligro:#BC2F26;
+  --peligro-suave:#FBE3E0;
+  --foco:#0B4FA0;
+  --sombra:0 1px 2px rgba(19,26,32,.06), 0 8px 24px -12px rgba(19,26,32,.18);
+  --radio:14px;
+  --escena-saturacion:1;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --tinta:#E8EDF3;
+    --tinta-2:#9DAAB8;
+    --fondo:#0F141A;
+    --panel:#171E26;
+    --panel-2:#1E262F;
+    --linea:#2B3541;
+    --linea-fuerte:#3B4856;
+    --senal:#63A4F2;
+    --senal-tinta:#9CC6F8;
+    --senal-suave:#152941;
+    --sobre-senal:#0B1117;
+    --seguro:#54C288;
+    --seguro-suave:#12301F;
+    --atencion:#E5A63F;
+    --atencion-suave:#33260F;
+    --peligro:#F0796F;
+    --peligro-suave:#3A1A17;
+    --foco:#9CC6F8;
+    --sombra:0 1px 2px rgba(0,0,0,.4), 0 10px 28px -14px rgba(0,0,0,.7);
+  }
+}
+:root[data-theme="dark"]{
+  --tinta:#E8EDF3;
+  --tinta-2:#9DAAB8;
+  --fondo:#0F141A;
+  --panel:#171E26;
+  --panel-2:#1E262F;
+  --linea:#2B3541;
+  --linea-fuerte:#3B4856;
+  --senal:#63A4F2;
+  --senal-tinta:#9CC6F8;
+  --senal-suave:#152941;
+  --sobre-senal:#0B1117;
+  --seguro:#54C288;
+  --seguro-suave:#12301F;
+  --atencion:#E5A63F;
+  --atencion-suave:#33260F;
+  --peligro:#F0796F;
+  --peligro-suave:#3A1A17;
+  --foco:#9CC6F8;
+  --sombra:0 1px 2px rgba(0,0,0,.4), 0 10px 28px -14px rgba(0,0,0,.7);
+}
+
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;
+  background:var(--fondo);
+  color:var(--tinta);
+  font-family:"Atkinson Hyperlegible","Segoe UI",system-ui,sans-serif;
+  font-size:17px;
+  line-height:1.55;
+}
+h1,h2,h3{font-family:Overpass,"Arial Narrow",system-ui,sans-serif;font-weight:800;text-wrap:balance;margin:0;line-height:1.12;letter-spacing:-.01em}
+p{margin:0}
+button{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--foco);outline-offset:3px;border-radius:6px}
+
+.rotulo{
+  font-family:"Overpass Mono",ui-monospace,monospace;
+  font-weight:600;
+  font-size:.72rem;
+  letter-spacing:.13em;
+  text-transform:uppercase;
+  color:var(--tinta-2);
+}
+
+.envoltorio{max-width:1280px;margin:0 auto;padding:0 20px 64px}
+
+/* ---------- Cabecera ---------- */
+.cabecera{
+  border-bottom:3px solid var(--tinta);
+  padding:26px 0 18px;
+  margin-bottom:22px;
+  display:flex;
+  flex-wrap:wrap;
+  gap:20px;
+  align-items:flex-end;
+  justify-content:space-between;
+}
+.cabecera h1{font-size:clamp(2rem,4.6vw,3.1rem)}
+.cabecera .lema{color:var(--tinta-2);max-width:52ch;margin-top:8px}
+.marca{display:flex;gap:14px;align-items:center}
+.marca .placa{
+  width:58px;height:58px;flex:none;border-radius:10px;
+  background:var(--senal);display:grid;place-items:center;
+}
+.marca .placa svg{width:40px;height:40px}
+.ajustes{display:flex;gap:8px;flex-wrap:wrap}
+
+/* ---------- Botones ---------- */
+.btn{
+  background:var(--panel);
+  border:2px solid var(--linea-fuerte);
+  border-radius:10px;
+  padding:9px 14px;
+  cursor:pointer;
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  font-family:Overpass,system-ui,sans-serif;
+  font-weight:600;
+  transition:background .15s ease,border-color .15s ease;
+}
+.btn:hover{border-color:var(--senal);background:var(--senal-suave)}
+.btn[aria-pressed="true"]{background:var(--senal);border-color:var(--senal);color:var(--sobre-senal)}
+.btn svg{width:20px;height:20px;flex:none}
+
+/* ---------- Selector de escenario ---------- */
+.escenarios{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(228px,1fr));
+  gap:12px;
+  margin-bottom:24px;
+}
+.escenario{
+  display:flex;
+  gap:12px;
+  align-items:center;
+  text-align:left;
+  background:var(--panel);
+  border:2px solid var(--linea);
+  border-radius:var(--radio);
+  padding:13px 15px;
+  cursor:pointer;
+  box-shadow:var(--sombra);
+  transition:border-color .15s ease,transform .15s ease;
+}
+.escenario:hover{border-color:var(--senal)}
+.escenario[aria-pressed="true"]{
+  border-color:var(--senal);
+  background:var(--senal-suave);
+}
+.escenario .icono{width:44px;height:44px;flex:none}
+.escenario .nombre{display:block;font-family:Overpass,system-ui,sans-serif;font-weight:800;font-size:1.02rem;line-height:1.2}
+.escenario .nota{display:block;font-size:.82rem;color:var(--tinta-2);line-height:1.3;margin-top:3px}
+.escenario[aria-pressed="true"] .nota{color:var(--tinta)}
+
+/* ---------- Disposicion principal ---------- */
+.disposicion{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(320px,1fr);gap:22px;align-items:start}
+@media (max-width:1020px){.disposicion{grid-template-columns:1fr}}
+
+.tarjeta{
+  background:var(--panel);
+  border:1px solid var(--linea);
+  border-radius:var(--radio);
+  box-shadow:var(--sombra);
+  overflow:hidden;
+}
+.tarjeta > header{
+  padding:14px 18px;
+  border-bottom:1px solid var(--linea);
+  display:flex;
+  gap:12px;
+  align-items:center;
+  justify-content:space-between;
+  flex-wrap:wrap;
+  background:var(--panel-2);
+}
+.tarjeta > header h2{font-size:1.08rem}
+.cuerpo{padding:18px}
+
+/* ---------- Selector de angulo ---------- */
+.angulos{display:flex;gap:8px;flex-wrap:wrap}
+.angulo{
+  display:flex;align-items:center;gap:9px;
+  background:var(--panel);
+  border:2px solid var(--linea-fuerte);
+  border-radius:10px;
+  padding:7px 12px 7px 8px;
+  cursor:pointer;
+  font-family:Overpass,system-ui,sans-serif;
+  font-weight:600;
+  font-size:.94rem;
+}
+.angulo svg{width:34px;height:26px;flex:none}
+.angulo:hover{border-color:var(--senal)}
+.angulo[aria-pressed="true"]{background:var(--senal);border-color:var(--senal);color:var(--sobre-senal)}
+
+/* ---------- Escena ---------- */
+.escena{
+  position:relative;
+  aspect-ratio:1000/620;
+  background:#7E8A94;
+  border-bottom:1px solid var(--linea);
+  filter:saturate(var(--escena-saturacion));
+}
+.escena svg{display:block;width:100%;height:100%}
+.pie-escena{
+  padding:12px 18px;
+  background:var(--panel-2);
+  border-bottom:1px solid var(--linea);
+  color:var(--tinta-2);
+  font-size:.92rem;
+}
+.pie-escena b{color:var(--tinta)}
+
+/* Puntos de riesgo sobre la escena */
+.chincheta{
+  position:absolute;
+  transform:translate(-50%,-50%);
+  width:38px;height:38px;
+  border-radius:50%;
+  border:3px solid #fff;
+  display:grid;place-items:center;
+  cursor:pointer;
+  font-family:Overpass,system-ui,sans-serif;
+  font-weight:800;
+  font-size:1.02rem;
+  color:#fff;
+  box-shadow:0 2px 10px rgba(0,0,0,.45);
+  padding:0;
+}
+.chincheta.alto{background:#BC2F26}
+.chincheta.medio{background:#B26A00}
+.chincheta::after{
+  content:"";
+  position:absolute;
+  inset:-9px;
+  border-radius:50%;
+  border:3px solid currentColor;
+  opacity:0;
+}
+.chincheta.alto::after{color:#BC2F26}
+.chincheta.medio::after{color:#B26A00}
+body:not(.calma) .chincheta::after{animation:latido 2.6s ease-out infinite}
+@keyframes latido{
+  0%{opacity:.75;transform:scale(.82)}
+  70%{opacity:0;transform:scale(1.35)}
+  100%{opacity:0;transform:scale(1.35)}
+}
+.chincheta[aria-pressed="true"]{outline:4px solid var(--tinta);outline-offset:3px}
+.chincheta:hover{transform:translate(-50%,-50%) scale(1.1)}
+@media (prefers-reduced-motion:reduce){
+  .chincheta::after{animation:none!important}
+  .chincheta:hover{transform:translate(-50%,-50%)}
+  *{scroll-behavior:auto!important}
+}
+body.sin-riesgos .chincheta{display:none}
+
+/* ---------- Pasos ---------- */
+.pasos{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.paso{
+  display:grid;
+  grid-template-columns:46px 1fr;
+  gap:14px;
+  align-items:start;
+  padding:12px 14px;
+  border:2px solid var(--linea);
+  border-radius:12px;
+  background:var(--panel);
+  cursor:pointer;
+  text-align:left;
+  width:100%;
+}
+.paso:hover{border-color:var(--senal)}
+.paso[aria-pressed="true"]{border-color:var(--seguro);background:var(--seguro-suave)}
+.paso .num{
+  width:46px;height:46px;border-radius:10px;
+  background:var(--tinta);color:var(--fondo);
+  display:grid;place-items:center;
+  font-family:"Overpass Mono",monospace;font-weight:600;font-size:1.25rem;
+}
+.paso[aria-pressed="true"] .num{background:var(--seguro);color:var(--sobre-senal)}
+.paso .verbo{display:block;font-family:Overpass,system-ui,sans-serif;font-weight:800;font-size:1.06rem;letter-spacing:.01em}
+.paso .texto{display:block;color:var(--tinta-2);font-size:.95rem;margin-top:2px}
+.paso[aria-pressed="true"] .texto{color:var(--tinta)}
+
+/* ---------- Panel de riesgo ---------- */
+.lista-riesgos{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.riesgo-btn{
+  display:grid;grid-template-columns:30px 1fr;gap:12px;align-items:center;
+  width:100%;text-align:left;
+  background:var(--panel);border:2px solid var(--linea);border-radius:10px;
+  padding:10px 12px;cursor:pointer;
+}
+.riesgo-btn:hover{border-color:var(--peligro)}
+.riesgo-btn[aria-pressed="true"]{border-color:var(--peligro);background:var(--peligro-suave)}
+.riesgo-btn .marca-num{
+  width:30px;height:30px;border-radius:50%;display:grid;place-items:center;
+  color:#fff;font-family:Overpass,sans-serif;font-weight:800;font-size:.9rem;
+}
+.riesgo-btn .marca-num.alto{background:#BC2F26}
+.riesgo-btn .marca-num.medio{background:#B26A00}
+.riesgo-btn .t{font-family:Overpass,system-ui,sans-serif;font-weight:600;font-size:.97rem;line-height:1.25}
+
+.detalle{border:2px solid var(--linea);border-radius:12px;padding:16px;background:var(--panel-2);display:grid;gap:12px}
+.detalle .cabeza{display:flex;gap:10px;align-items:flex-start}
+.detalle h3{font-size:1.12rem}
+.etiqueta{
+  display:inline-block;
+  font-family:"Overpass Mono",monospace;font-weight:600;font-size:.68rem;
+  letter-spacing:.1em;text-transform:uppercase;
+  padding:4px 8px;border-radius:6px;
+}
+.etiqueta.alto{background:var(--peligro-suave);color:var(--peligro);border:1px solid var(--peligro)}
+.etiqueta.medio{background:var(--atencion-suave);color:var(--atencion);border:1px solid var(--atencion)}
+.bloque{display:grid;gap:5px}
+.bloque .rotulo{color:var(--tinta-2)}
+.bloque.hacer{border-left:4px solid var(--seguro);padding-left:12px}
+.bloque.pasa{border-left:4px solid var(--peligro);padding-left:12px}
+.vacio{color:var(--tinta-2);font-size:.95rem}
+
+/* ---------- Practica ---------- */
+.practica{margin-top:26px}
+.pregunta{
+  display:grid;grid-template-columns:96px 1fr;gap:18px;align-items:center;
+  padding:6px 0 18px;
+}
+@media (max-width:600px){.pregunta{grid-template-columns:1fr}}
+.pregunta .picto{width:96px;height:96px}
+.pregunta .texto-p{font-family:Overpass,system-ui,sans-serif;font-weight:800;font-size:clamp(1.2rem,2.4vw,1.6rem)}
+.respuestas{display:flex;gap:12px;flex-wrap:wrap}
+.btn-grande{
+  flex:1 1 180px;
+  border:3px solid var(--linea-fuerte);
+  background:var(--panel);
+  border-radius:12px;
+  padding:16px;
+  font-family:Overpass,system-ui,sans-serif;
+  font-weight:800;
+  font-size:1.15rem;
+  cursor:pointer;
+  display:flex;align-items:center;justify-content:center;gap:10px;
+}
+.btn-grande.cruzo:hover{border-color:var(--seguro);background:var(--seguro-suave)}
+.btn-grande.espero:hover{border-color:var(--peligro);background:var(--peligro-suave)}
+.btn-grande:disabled{cursor:default;opacity:.5}
+.btn-grande.elegida{opacity:1;border-color:var(--senal);background:var(--senal-suave)}
+.btn-grande.elegida::after{content:"tu respuesta";font-family:"Overpass Mono",monospace;font-size:.62rem;letter-spacing:.1em;text-transform:uppercase;color:var(--tinta-2);margin-left:10px}
+.veredicto{margin-top:16px;border-radius:12px;padding:14px 16px;border:2px solid;display:grid;gap:6px}
+.veredicto.bien{border-color:var(--seguro);background:var(--seguro-suave)}
+.veredicto.mal{border-color:var(--peligro);background:var(--peligro-suave)}
+.veredicto .titulo{font-family:Overpass,sans-serif;font-weight:800;font-size:1.05rem}
+.marcador{font-family:"Overpass Mono",monospace;font-weight:600;color:var(--tinta-2)}
+
+/* ---------- Notas para el aula ---------- */
+details.aula{
+  margin-top:26px;background:var(--panel);border:1px solid var(--linea);
+  border-radius:var(--radio);box-shadow:var(--sombra);overflow:hidden;
+}
+details.aula > summary{
+  cursor:pointer;padding:16px 18px;font-family:Overpass,sans-serif;font-weight:800;
+  background:var(--panel-2);list-style:none;display:flex;justify-content:space-between;align-items:center;gap:12px;
+}
+details.aula > summary::-webkit-details-marker{display:none}
+details.aula > summary::after{content:"+";font-size:1.5rem;color:var(--senal)}
+details.aula[open] > summary::after{content:"–"}
+.aula-cuerpo{padding:18px;display:grid;gap:18px}
+.aula-cuerpo ul{margin:6px 0 0;padding-left:20px;display:grid;gap:6px}
+.columnas{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px}
+
+.aviso{
+  margin-top:26px;border-left:4px solid var(--atencion);
+  background:var(--atencion-suave);padding:14px 16px;border-radius:0 10px 10px 0;
+  font-size:.95rem;
+}
+footer.creditos{margin-top:34px;padding-top:18px;border-top:1px solid var(--linea);color:var(--tinta-2);font-size:.86rem}
+
+@media print{
+  body{background:#fff;font-size:12pt}
+  .ajustes,.angulos,.practica,.chincheta{display:none!important}
+  .tarjeta,.escenario{box-shadow:none;break-inside:avoid}
+  .disposicion{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+<div class="envoltorio">
+
+<header class="cabecera">
+  <div class="marca">
+    <div class="placa" aria-hidden="true">
+      <svg viewBox="0 0 48 48" fill="none">
+        <circle cx="17" cy="9" r="4.4" fill="#fff"/>
+        <path d="M17 15c-3.2 0-4.6 1.8-5.4 4.3L9 27.5l3.7 1.2 2-5.6V42h3.6v-9.6h1.6V42h3.6V23.1l2 5.6 3.7-1.2-2.6-8.2C25.8 16.8 24.4 15 21.2 15z" fill="#fff"/>
+        <path d="M34 12v28M39 12v28" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".55"/>
+      </svg>
+    </div>
+    <div>
+      <p class="rotulo">Educación vial · material de aula</p>
+      <h1>Cruzar la calle</h1>
+      <p class="lema">Cuatro situaciones reales, vistas desde tres ángulos. Los puntos rojos y naranjas marcan dónde está el peligro y qué hay que hacer.</p>
+    </div>
+  </div>
+  <div class="ajustes">
+    <button class="btn" id="btn-calma" aria-pressed="false">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 12h6M14 12h6M12 4v6M12 14v6"/></svg>
+      Modo calma
+    </button>
+    <button class="btn" id="btn-riesgos" aria-pressed="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 3 2 20h20z"/><path d="M12 9v5M12 17h.01" stroke-linecap="round"/></svg>
+      Ver riesgos
+    </button>
+    <button class="btn" id="btn-tema" aria-pressed="false">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5 19 19M19 5l-1.5 1.5M6.5 17.5 5 19"/></svg>
+      Contraste
+    </button>
+  </div>
+</header>
+
+<h2 class="rotulo" style="margin-bottom:10px">1 · Elige la situación</h2>
+<div class="escenarios" id="escenarios" role="group" aria-label="Situaciones para cruzar"></div>
+
+<div class="disposicion">
+  <section class="tarjeta" aria-labelledby="titulo-escena">
+    <header>
+      <div>
+        <p class="rotulo">2 · Mira desde cada ángulo</p>
+        <h2 id="titulo-escena">Vista desde arriba</h2>
+      </div>
+      <div class="angulos" id="angulos" role="group" aria-label="Ángulo de la vista"></div>
+    </header>
+    <div class="escena" id="escena"></div>
+    <p class="pie-escena" id="pie-escena"></p>
+    <div class="cuerpo">
+      <p class="rotulo" style="margin-bottom:10px">3 · Los pasos, en orden</p>
+      <ul class="pasos" id="pasos"></ul>
+    </div>
+  </section>
+
+  <aside style="display:grid;gap:18px">
+    <section class="tarjeta">
+      <header><h2>Puntos de riesgo</h2><span class="rotulo" id="contador-riesgos"></span></header>
+      <div class="cuerpo" style="display:grid;gap:14px">
+        <ul class="lista-riesgos" id="lista-riesgos"></ul>
+        <div class="detalle" id="detalle" aria-live="polite"></div>
+      </div>
+    </section>
+  </aside>
+</div>
+
+<section class="tarjeta practica" aria-labelledby="titulo-practica">
+  <header>
+    <div>
+      <p class="rotulo">4 · Practicamos</p>
+      <h2 id="titulo-practica">¿Cruzo o espero?</h2>
+    </div>
+    <span class="marcador" id="marcador"></span>
+  </header>
+  <div class="cuerpo">
+    <div class="pregunta">
+      <div class="picto" id="picto-pregunta" aria-hidden="true"></div>
+      <p class="texto-p" id="texto-pregunta"></p>
+    </div>
+    <div class="respuestas">
+      <button class="btn-grande cruzo" id="btn-cruzo">Cruzo</button>
+      <button class="btn-grande espero" id="btn-espero">Espero</button>
+    </div>
+    <div id="veredicto" aria-live="polite"></div>
+    <div style="margin-top:16px"><button class="btn" id="btn-siguiente">Siguiente situación</button></div>
+  </div>
+</section>
+
+<details class="aula">
+  <summary>Cómo usarlo en clase<span></span></summary>
+  <div class="aula-cuerpo">
+    <div class="columnas">
+      <div>
+        <h3>Antes de proyectar</h3>
+        <ul>
+          <li>Activa <b>Modo calma</b> si en el grupo hay alumnos sensibles al movimiento: quita las animaciones y baja el color.</li>
+          <li>Empieza siempre por la <b>vista desde arriba</b>: enseña la forma de la calle sin ruido visual.</li>
+          <li>Usa <b>Contraste</b> para cambiar entre fondo claro y oscuro según la luz del aula.</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Durante la clase</h3>
+        <ul>
+          <li>Un punto de riesgo por sesión es suficiente. No hace falta verlos todos.</li>
+          <li>Lee el paso en voz alta y pide que lo repitan con sus palabras.</li>
+          <li>La <b>vista del conductor</b> sirve para una idea clave: <i>si tú ves el coche, no significa que el conductor te vea a ti</i>.</li>
+          <li>Termina con «¿Cruzo o espero?»: respuesta motora, corta y con explicación inmediata.</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Después</h3>
+        <ul>
+          <li>Repite la misma secuencia de pasos siempre con las mismas palabras. La constancia es lo que hace que se automatice.</li>
+          <li>Sal a la calle real con la misma tarjeta de pasos, primero en una calle tranquila.</li>
+          <li>Practica en el mismo cruce muchas veces antes de cambiar a otro.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</details>
+
+<p class="aviso"><b>Esto es un material de apoyo.</b> Una pantalla no sustituye la práctica acompañada en la calle real. Cada alumno necesita su propio ritmo, y la decisión de cruzar solo la toma la familia y el equipo educativo.</p>
+
+<footer class="creditos">
+  <p>Material de aula. No hay que instalar nada: se abre en cualquier navegador y se puede proyectar a pantalla completa. Las flechas ← y → cambian de ángulo.</p>
+</footer>
+
+</div>
+<script>
+(function(){
+'use strict';
+
+/* ============================================================
+   COLORES DEL MUNDO
+   La escena mantiene siempre los mismos colores (el asfalto es
+   gris y la cebra es blanca en cualquier tema). Solo la interfaz
+   cambia de claro a oscuro. La constancia visual ayuda.
+   ============================================================ */
+var C = {
+  asfalto:'#525B64', asfaltoOsc:'#454D55',
+  acera:'#C6CCD4', aceraBorde:'#98A2AD', bordillo:'#8A939E',
+  cebra:'#F3F6F9', centro:'#E8C64A',
+  coche1:'#2E6EB4', coche2:'#B7473A', coche3:'#9AA4AF', furgo:'#E7EAEE',
+  cristal:'#CBDCEA', llanta:'#232A31',
+  piel:'#EFC49F', ropa:'#1C7A52', ropa2:'#8A3F8F',
+  cielo1:'#B7D0E4', cielo2:'#DCE8F1',
+  edif1:'#98A2AD', edif2:'#7F8994', edif3:'#AAB3BD', ventana:'#5E6A76',
+  verde:'#2FA05E', rojo:'#D24437', ambar:'#E39B12',
+  interior:'#232A31', interiorOsc:'#171D23'
+};
+
+function g(cont, attrs){ return '<g '+(attrs||'')+'>'+cont+'</g>'; }
+
+/* ---------- Definiciones comunes (flechas, degradados) ---------- */
+function defs(){
+  return '<defs>'
+  + '<marker id="pf-verde" viewBox="0 0 12 12" refX="9" refY="6" markerWidth="4.6" markerHeight="4.6" orient="auto-start-reverse">'
+  +   '<path d="M1 1 L11 6 L1 11 z" fill="'+C.verde+'"/></marker>'
+  + '<marker id="pf-roja" viewBox="0 0 12 12" refX="9" refY="6" markerWidth="4.6" markerHeight="4.6" orient="auto-start-reverse">'
+  +   '<path d="M1 1 L11 6 L1 11 z" fill="#D24437"/></marker>'
+  + '<marker id="pf-blanca" viewBox="0 0 12 12" refX="9" refY="6" markerWidth="4.6" markerHeight="4.6" orient="auto-start-reverse">'
+  +   '<path d="M1 1 L11 6 L1 11 z" fill="#FFFFFF"/></marker>'
+  + '<linearGradient id="cielo" x1="0" y1="0" x2="0" y2="1">'
+  +   '<stop offset="0%" stop-color="'+C.cielo1+'"/><stop offset="100%" stop-color="'+C.cielo2+'"/></linearGradient>'
+  + '<clipPath id="parabrisas"><path d="M112 44 H888 L950 470 H50 Z"/></clipPath>'
+  + '</defs>';
+}
+
+/* ============================================================
+   PIEZAS: VISTA DESDE ARRIBA
+   ============================================================ */
+function cocheArriba(x, y, ang, color){
+  var c = ''
+  + '<rect x="-34" y="-34" width="24" height="9" rx="3" fill="'+C.llanta+'"/>'
+  + '<rect x="-34" y="25" width="24" height="9" rx="3" fill="'+C.llanta+'"/>'
+  + '<rect x="24" y="-34" width="24" height="9" rx="3" fill="'+C.llanta+'"/>'
+  + '<rect x="24" y="25" width="24" height="9" rx="3" fill="'+C.llanta+'"/>'
+  + '<rect x="-59" y="-28" width="118" height="56" rx="17" fill="'+color+'"/>'
+  + '<rect x="-30" y="-23" width="50" height="46" rx="11" fill="#1D262E" opacity=".72"/>'
+  + '<path d="M22 -21 L36 -13 L36 13 L22 21 Z" fill="'+C.cristal+'" opacity=".75"/>'
+  + '<path d="M-32 -21 L-44 -13 L-44 13 L-32 21 Z" fill="'+C.cristal+'" opacity=".5"/>'
+  + '<rect x="50" y="-25" width="8" height="11" rx="3" fill="#FFF2BF"/>'
+  + '<rect x="50" y="14" width="8" height="11" rx="3" fill="#FFF2BF"/>'
+  + '<rect x="-57" y="-25" width="7" height="11" rx="3" fill="#E4574A"/>'
+  + '<rect x="-57" y="14" width="7" height="11" rx="3" fill="#E4574A"/>';
+  return g(c, 'transform="translate('+x+','+y+') rotate('+ang+')"');
+}
+
+function furgoArriba(x, y, ang){
+  var c = ''
+  + '<rect x="-40" y="-38" width="26" height="10" rx="3" fill="'+C.llanta+'"/>'
+  + '<rect x="-40" y="28" width="26" height="10" rx="3" fill="'+C.llanta+'"/>'
+  + '<rect x="34" y="-38" width="26" height="10" rx="3" fill="'+C.llanta+'"/>'
+  + '<rect x="34" y="28" width="26" height="10" rx="3" fill="'+C.llanta+'"/>'
+  + '<rect x="-74" y="-32" width="148" height="64" rx="12" fill="'+C.furgo+'" stroke="#B9BFC7" stroke-width="2"/>'
+  + '<path d="M40 -26 L56 -18 L56 18 L40 26 Z" fill="'+C.cristal+'" opacity=".8"/>'
+  + '<line x1="-8" y1="-32" x2="-8" y2="32" stroke="#C4CAD2" stroke-width="3"/>'
+  + '<rect x="64" y="-28" width="9" height="12" rx="3" fill="#FFF2BF"/>'
+  + '<rect x="64" y="16" width="9" height="12" rx="3" fill="#FFF2BF"/>';
+  return g(c, 'transform="translate('+x+','+y+') rotate('+ang+')"');
+}
+
+function motoArriba(x, y, ang){
+  var esc = 1.25, c = ''
+  + '<rect x="-26" y="-5" width="52" height="10" rx="5" fill="'+C.llanta+'"/>'
+  + '<rect x="-14" y="-13" width="30" height="26" rx="9" fill="'+C.coche2+'"/>'
+  + '<circle cx="0" cy="0" r="9" fill="'+C.piel+'" stroke="#fff" stroke-width="2"/>'
+  + '<rect x="22" y="-4" width="9" height="8" rx="2" fill="#FFF2BF"/>';
+  return g(c, 'transform="translate('+x+','+y+') rotate('+ang+') scale('+esc+')"');
+}
+
+function biciArriba(x, y, ang){
+  var c = ''
+  + '<rect x="-22" y="-4" width="44" height="8" rx="4" fill="'+C.llanta+'"/>'
+  + '<rect x="-11" y="-10" width="24" height="20" rx="8" fill="'+C.ropa2+'"/>'
+  + '<circle cx="0" cy="0" r="8" fill="'+C.piel+'" stroke="#fff" stroke-width="2"/>';
+  return g(c, 'transform="translate('+x+','+y+') rotate('+ang+')"');
+}
+
+function personaArriba(x, y, ropa){
+  var c = ''
+  + '<ellipse cx="0" cy="9" rx="28" ry="19" fill="'+(ropa||C.ropa)+'" stroke="#FFFFFF" stroke-width="2.5"/>'
+  + '<circle cx="0" cy="-2" r="19" fill="'+C.piel+'" stroke="#FFFFFF" stroke-width="3"/>';
+  return g(c, 'transform="translate('+x+','+y+')"');
+}
+
+function cebraVertical(x0, x1, y0, y1, n){
+  var s = '', ancho = (x1-x0)/(n*2-1), i;
+  for(i=0;i<n;i++){
+    s += '<rect x="'+(x0+i*ancho*2)+'" y="'+y0+'" width="'+ancho+'" height="'+(y1-y0)+'" fill="'+C.cebra+'"/>';
+  }
+  return s;
+}
+function cebraHorizontal(y0, y1, x0, x1, n){
+  var s = '', alto = (y1-y0)/(n*2-1), i;
+  for(i=0;i<n;i++){
+    s += '<rect x="'+x0+'" y="'+(y0+i*alto*2)+'" width="'+(x1-x0)+'" height="'+alto+'" fill="'+C.cebra+'"/>';
+  }
+  return s;
+}
+
+/* ============================================================
+   PIEZAS: VISTA EN PERSPECTIVA
+   ============================================================ */
+function cocheLateral(x, y, esc, color, espejo){
+  var c = ''
+  + '<path d="M-104 12 L-104 -16 Q-104 -26 -92 -26 L-52 -26 L-24 -58 L44 -58 L72 -26 L94 -26 Q104 -26 104 -14 L104 12 Z" fill="'+color+'"/>'
+  + '<path d="M-46 -28 L-22 -52 L-4 -52 L-4 -28 Z" fill="'+C.cristal+'"/>'
+  + '<path d="M4 -52 L40 -52 L64 -28 L4 -28 Z" fill="'+C.cristal+'"/>'
+  + '<rect x="-104" y="-8" width="10" height="9" rx="3" fill="#FFF2BF"/>'
+  + '<rect x="94" y="-8" width="10" height="9" rx="3" fill="#E4574A"/>'
+  + '<circle cx="-60" cy="12" r="22" fill="'+C.llanta+'"/><circle cx="-60" cy="12" r="9" fill="#8B949E"/>'
+  + '<circle cx="58" cy="12" r="22" fill="'+C.llanta+'"/><circle cx="58" cy="12" r="9" fill="#8B949E"/>';
+  var esp = espejo ? ' scale(-1,1)' : '';
+  return g(c, 'transform="translate('+x+','+y+') scale('+esc+')'+esp+'"');
+}
+
+function furgoLateral(x, y, esc, espejo){
+  var c = ''
+  + '<path d="M-110 14 L-110 -70 Q-110 -80 -98 -80 L40 -80 L44 -50 L74 -22 L108 -22 L108 14 Z" fill="'+C.furgo+'" stroke="#B9BFC7" stroke-width="3"/>'
+  + '<path d="M50 -46 L74 -46 L92 -26 L50 -26 Z" fill="'+C.cristal+'"/>'
+  + '<line x1="-30" y1="-80" x2="-30" y2="14" stroke="#C4CAD2" stroke-width="3"/>'
+  + '<circle cx="-66" cy="14" r="22" fill="'+C.llanta+'"/><circle cx="-66" cy="14" r="9" fill="#8B949E"/>'
+  + '<circle cx="66" cy="14" r="22" fill="'+C.llanta+'"/><circle cx="66" cy="14" r="9" fill="#8B949E"/>';
+  var esp = espejo ? ' scale(-1,1)' : '';
+  return g(c, 'transform="translate('+x+','+y+') scale('+esc+')'+esp+'"');
+}
+
+/* Persona de pie, vista de frente. y = altura del suelo (los pies) */
+function personaFrente(x, y, esc, ropa, andando){
+  var piernas = andando
+    ? '<path d="M-9 34 L-20 74" stroke="'+C.llanta+'" stroke-width="13" stroke-linecap="round"/>'
+      +'<path d="M9 34 L22 74" stroke="'+C.llanta+'" stroke-width="13" stroke-linecap="round"/>'
+    : '<path d="M-8 34 L-9 76" stroke="'+C.llanta+'" stroke-width="13" stroke-linecap="round"/>'
+      +'<path d="M8 34 L9 76" stroke="'+C.llanta+'" stroke-width="13" stroke-linecap="round"/>';
+  var brazos = andando
+    ? '<path d="M-17 -14 L-32 16" stroke="'+(ropa||C.ropa)+'" stroke-width="12" stroke-linecap="round"/>'
+      +'<path d="M17 -14 L30 -34" stroke="'+(ropa||C.ropa)+'" stroke-width="12" stroke-linecap="round"/>'
+    : '<path d="M-18 -14 L-24 18" stroke="'+(ropa||C.ropa)+'" stroke-width="12" stroke-linecap="round"/>'
+      +'<path d="M18 -14 L24 18" stroke="'+(ropa||C.ropa)+'" stroke-width="12" stroke-linecap="round"/>';
+  var c = piernas + brazos
+  + '<rect x="-19" y="-24" width="38" height="60" rx="14" fill="'+(ropa||C.ropa)+'"/>'
+  + '<circle cx="0" cy="-42" r="20" fill="'+C.piel+'"/>'
+  + '<path d="M-20 -48 Q0 -70 20 -48 Q0 -58 -20 -48 Z" fill="#4A3A2E"/>';
+  return g(c, 'transform="translate('+x+','+(y-76*esc)+') scale('+esc+')"');
+}
+
+/* Figura del semaforo peatonal */
+function figuraSemaforo(color, andando){
+  if(andando){
+    return '<g fill="'+color+'">'
+      +'<circle cx="0" cy="-26" r="7"/>'
+      +'<path d="M-3 -17 L6 -17 L12 -2 L7 0 L2 -9 L2 0 L10 16 L5 19 L-4 6 L-11 18 L-16 15 L-8 0 L-8 -10 L-13 -3 L-17 -6 Z"/>'
+      +'</g>';
+  }
+  return '<g fill="'+color+'">'
+    +'<circle cx="0" cy="-26" r="7"/>'
+    +'<path d="M-8 -18 L8 -18 L11 -2 L6 -1 L4 -8 L4 18 L-4 18 L-4 -8 L-6 -1 L-11 -2 Z"/>'
+    +'</g>';
+}
+
+/* Semaforo peatonal en perspectiva. y = base del poste */
+function semaforoPeaton(x, y, esc, verde){
+  var altura = 300;
+  var c = ''
+  + '<rect x="-7" y="'+(-altura)+'" width="14" height="'+altura+'" fill="#69727C"/>'
+  + '<rect x="-38" y="'+(-altura-118)+'" width="76" height="124" rx="12" fill="#2B3238"/>'
+  + '<rect x="-28" y="'+(-altura-108)+'" width="56" height="52" rx="8" fill="'+(verde?'#3A2320':C.rojo)+'"/>'
+  + '<rect x="-28" y="'+(-altura-50)+'" width="56" height="52" rx="8" fill="'+(verde?C.verde:'#1E3227')+'"/>'
+  + g(figuraSemaforo(verde?'#5A3B36':'#FFFFFF', false), 'transform="translate(0,'+(-altura-56)+') scale(0.95)"')
+  + g(figuraSemaforo(verde?'#FFFFFF':'#2A4634', true),  'transform="translate(0,'+(-altura+2)+') scale(0.95)"');
+  return g(c, 'transform="translate('+x+','+y+') scale('+esc+')"');
+}
+
+/* Semaforo peatonal visto desde arriba (caja pequena) */
+function semaforoArriba(x, y, verde){
+  var c = '<rect x="-13" y="-26" width="26" height="52" rx="7" fill="#2B3238"/>'
+    + '<circle cx="0" cy="-13" r="8" fill="'+(verde?'#402724':C.rojo)+'"/>'
+    + '<circle cx="0" cy="13" r="8" fill="'+(verde?C.verde:'#22382A')+'"/>';
+  return g(c, 'transform="translate('+x+','+y+')"');
+}
+
+function edificiosFondo(){
+  var s = '', xs = [0,140,250,400,520,640,760,880], hs=[120,150,105,140,95,155,115,140];
+  var cols = [C.edif1,C.edif2,C.edif3,C.edif2,C.edif1,C.edif3,C.edif2,C.edif1];
+  for(var i=0;i<xs.length;i++){
+    var w = (xs[i+1]||1000) - xs[i];
+    var top = 270 - hs[i];
+    s += '<rect x="'+xs[i]+'" y="'+top+'" width="'+w+'" height="'+hs[i]+'" fill="'+cols[i]+'"/>';
+    for(var f=0; f<Math.floor(hs[i]/38); f++){
+      for(var v=0; v<Math.floor(w/40); v++){
+        s += '<rect x="'+(xs[i]+14+v*40)+'" y="'+(top+14+f*38)+'" width="17" height="20" rx="2" fill="'+C.ventana+'" opacity=".55"/>';
+      }
+    }
+  }
+  return s;
+}
+
+/* ============================================================
+   VISTA 1 · DESDE ARRIBA
+   ============================================================ */
+function vistaArriba(cfg){
+  var s = defs();
+  s += '<rect width="1000" height="620" fill="'+C.acera+'"/>';
+  s += '<rect x="0" y="140" width="1000" height="340" fill="'+C.asfalto+'"/>';
+
+  if(cfg.esquina){
+    s += '<rect x="640" y="480" width="270" height="140" fill="'+C.asfalto+'"/>';
+    s += '<line x1="640" y1="480" x2="640" y2="620" stroke="'+C.bordillo+'" stroke-width="6"/>';
+    s += '<line x1="910" y1="480" x2="910" y2="620" stroke="'+C.bordillo+'" stroke-width="6"/>';
+  }
+
+  /* Bordillos */
+  s += '<line x1="0" y1="140" x2="1000" y2="140" stroke="'+C.bordillo+'" stroke-width="6"/>';
+  if(cfg.esquina){
+    s += '<line x1="0" y1="480" x2="640" y2="480" stroke="'+C.bordillo+'" stroke-width="6"/>';
+    s += '<line x1="910" y1="480" x2="1000" y2="480" stroke="'+C.bordillo+'" stroke-width="6"/>';
+  } else {
+    s += '<line x1="0" y1="480" x2="1000" y2="480" stroke="'+C.bordillo+'" stroke-width="6"/>';
+  }
+
+  /* Linea central discontinua */
+  s += '<line x1="0" y1="310" x2="1000" y2="310" stroke="'+C.centro+'" stroke-width="6" stroke-dasharray="52 38"/>';
+
+  /* Paso de cebra principal y lineas de detencion */
+  if(cfg.cebra){
+    s += cebraVertical(400, 600, 146, 474, 6);
+    s += '<rect x="374" y="316" width="9" height="158" fill="'+C.cebra+'"/>';
+    s += '<rect x="632" y="146" width="9" height="158" fill="'+C.cebra+'"/>';
+  }
+
+  /* Coches y elementos por situacion */
+  if(cfg.id === 'semaforo'){
+    s += cocheArriba(275, 400, 0, C.coche1);
+    s += cocheArriba(140, 400, 0, C.coche3);
+    s += cocheArriba(760, 220, 180, C.coche2);
+    s += motoArriba(215, 458, 0);
+    s += semaforoArriba(372, 522, false);
+    s += semaforoArriba(628, 98, false);
+  } else if(cfg.id === 'cebra'){
+    s += cocheArriba(268, 400, 0, C.coche1);
+    s += cocheArriba(820, 220, 180, C.coche2);
+    s += '<path d="M760 220 L640 220" stroke="#FFFFFF" stroke-width="7" stroke-dasharray="16 14" marker-end="url(#pf-blanca)" opacity=".9"/>';
+    s += biciArriba(158, 456, 0);
+  } else if(cfg.id === 'sinpaso'){
+    s += cocheArriba(180, 442, 0, C.coche3);
+    s += cocheArriba(360, 442, 0, C.coche1);
+    s += cocheArriba(640, 442, 0, C.coche2);
+    s += furgoArriba(830, 438, 0);
+    s += cocheArriba(300, 220, 180, C.coche2);
+    s += '<rect x="880" y="484" width="110" height="132" fill="'+C.asfaltoOsc+'"/>';
+    s += '<rect x="880" y="484" width="110" height="14" fill="#6E7883"/>';
+    s += '<g stroke="#6E7883" stroke-width="2" opacity=".6"><line x1="880" y1="518" x2="990" y2="518"/><line x1="880" y1="548" x2="990" y2="548"/><line x1="880" y1="578" x2="990" y2="578"/></g>';
+    s += '<text x="935" y="560" text-anchor="middle" font-family="Overpass, sans-serif" font-weight="800" font-size="26" fill="#E9EDF2">P</text>';
+    s += '<path d="M935 484 L935 430" stroke="#FFFFFF" stroke-width="6" stroke-dasharray="14 12" marker-end="url(#pf-blanca)"/>';
+  } else if(cfg.id === 'esquina'){
+    s += cebraHorizontal(506, 584, 656, 894, 5);
+    s += cocheArriba(700, 392, 34, C.coche2);
+    s += '<path d="M640 400 Q760 400 782 470" fill="none" stroke="#FFFFFF" stroke-width="7" stroke-dasharray="16 14" marker-end="url(#pf-blanca)" opacity=".95"/>';
+    s += cocheArriba(300, 400, 0, C.coche1);
+    s += furgoArriba(320, 220, 180);
+  }
+
+  /* Persona y recorrido */
+  var px, py, rx, ry;
+  if(cfg.id === 'esquina'){ px=624; py=550; rx=926; ry=550; }
+  else if(cfg.id === 'sinpaso'){ px=500; py=452; rx=500; ry=104; }
+  else { px=500; py=540; rx=500; ry=104; }
+
+  s += '<path d="M'+px+' '+(py + (cfg.id==='esquina'?0:-16))+' L'+rx+' '+ry+'" fill="none" stroke="'+C.verde+'" stroke-width="7" stroke-dasharray="18 15" stroke-linecap="round" marker-end="url(#pf-verde)" opacity=".95"/>';
+  s += personaArriba(px, py);
+
+  /* Rotulos de orientacion */
+  s += '<g font-family="Overpass Mono, monospace" font-size="19" font-weight="600" fill="#EAEFF4" opacity=".85">'
+    +  '<text x="26" y="205">← sentido</text>'
+    +  '<text x="26" y="440">sentido →</text></g>';
+  return s;
+}
+
+/* ============================================================
+   VISTA 2 · LO QUE VES TU DESDE LA ACERA
+   ============================================================ */
+function vistaPeaton(cfg){
+  var s = defs();
+  s += '<rect width="1000" height="620" fill="url(#cielo)"/>';
+  s += edificiosFondo();
+  s += '<rect x="0" y="270" width="1000" height="62" fill="'+C.acera+'"/>';
+  s += '<line x1="0" y1="332" x2="1000" y2="332" stroke="'+C.bordillo+'" stroke-width="5"/>';
+  s += '<rect x="0" y="332" width="1000" height="228" fill="'+C.asfalto+'"/>';
+
+  /* Linea central en perspectiva */
+  var i, xs=[40,250,470,700,930], ws=[70,84,98,112,126];
+  for(i=0;i<xs.length;i++){
+    s += '<rect x="'+xs[i]+'" y="'+(424+i*2)+'" width="'+ws[i]+'" height="9" rx="3" fill="'+C.centro+'"/>';
+  }
+
+  /* Paso de cebra en perspectiva */
+  if(cfg.cebra){
+    var nf=5, cx0=290, cx1=710, fx0=392, fx1=608, yN=558, yF=336;
+    for(i=0;i<nf;i++){
+      var t0 = i/(nf*2-1)*2, t1 = t0 + 1/(nf*2-1);
+      var a = cx0+(cx1-cx0)*t0, b = cx0+(cx1-cx0)*t1;
+      var c1 = fx0+(fx1-fx0)*t0, d = fx0+(fx1-fx0)*t1;
+      s += '<polygon points="'+a+','+yN+' '+b+','+yN+' '+d+','+yF+' '+c1+','+yF+'" fill="'+C.cebra+'"/>';
+    }
+  }
+
+  /* Acera donde estas tu */
+  s += '<rect x="0" y="558" width="1000" height="62" fill="'+C.acera+'"/>';
+  s += '<line x1="0" y1="558" x2="1000" y2="558" stroke="'+C.bordillo+'" stroke-width="7"/>';
+
+  /* Vehiculos segun la situacion */
+  if(cfg.id === 'semaforo'){
+    s += cocheLateral(770, 372, 0.62, C.coche2, false);
+    s += cocheLateral(250, 514, 1.0, C.coche1, true);
+    s += furgoLateral(880, 516, 0.9, false);
+    s += semaforoPeaton(110, 620, 1.15, false);
+  } else if(cfg.id === 'cebra'){
+    s += cocheLateral(700, 366, 0.58, C.coche3, false);
+    s += cocheLateral(300, 514, 1.0, C.coche1, true);
+    s += cocheLateral(640, 490, 0.72, C.coche2, true);
+    s += senalPaso(112, 558, 0.95);
+  } else if(cfg.id === 'sinpaso'){
+    s += cocheLateral(700, 372, 0.6, C.coche3, false);
+    s += cocheLateral(320, 366, 0.56, C.coche1, true);
+    s += furgoLateral(210, 516, 1.0, true);
+    s += cocheLateral(760, 522, 0.92, C.coche2, false);
+  } else if(cfg.id === 'esquina'){
+    s += '<polygon points="706,270 908,270 950,332 664,332" fill="'+C.asfalto+'"/>';
+    s += '<path d="M470 452 Q620 440 700 350" fill="none" stroke="#FFFFFF" stroke-width="6" stroke-dasharray="14 12" marker-end="url(#pf-blanca)" opacity=".9"/>';
+    s += cocheLateral(420, 468, 0.78, C.coche2, true);
+    s += cocheLateral(150, 514, 0.95, C.coche1, true);
+    s += senalPaso(902, 558, 0.9);
+  }
+
+  /* Tus zapatos, en primer plano */
+  s += '<g opacity=".95">'
+    + '<ellipse cx="436" cy="604" rx="44" ry="17" fill="'+C.llanta+'"/>'
+    + '<ellipse cx="564" cy="604" rx="44" ry="17" fill="'+C.llanta+'"/>'
+    + '</g>';
+  s += '<text x="500" y="578" text-anchor="middle" font-family="Overpass Mono, monospace" font-size="19" font-weight="600" fill="#3F4750">estás aquí</text>';
+  return s;
+}
+
+function senalPaso(x, y, esc){
+  var c = '<rect x="-6" y="-250" width="12" height="250" fill="#69727C"/>'
+   + '<rect x="-40" y="-330" width="80" height="80" rx="8" fill="#0B4FA0" stroke="#FFFFFF" stroke-width="5"/>'
+   + '<g transform="translate(-4,-322) scale(1.15)">'
+   +   '<circle cx="0" cy="6" r="5.5" fill="#fff"/>'
+   +   '<path d="M0 13 c-3 0-4.6 1.6-5.4 4l-2.4 7.4 3.2 1.1 1.8-4.9V44h3.2v-8.6h1.4V44h3.2V20.6l1.8 4.9 3.2-1.1-2.4-7.4c-.8-2.4-2.4-4-5.4-4z" fill="#fff"/>'
+   + '</g>'
+   + '<path d="M22 -320 L22 -262 M31 -320 L31 -262" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".8"/>';
+  return g(c, 'transform="translate('+x+','+y+') scale('+esc+')"');
+}
+
+/* ============================================================
+   VISTA 3 · LO QUE VE EL CONDUCTOR
+   ============================================================ */
+function vistaConductor(cfg){
+  var s = defs();
+  var fuera = '';
+  fuera += '<rect width="1000" height="620" fill="url(#cielo)"/>';
+  /* Fondo urbano */
+  fuera += '<rect x="0" y="150" width="340" height="100" fill="'+C.edif2+'"/>';
+  fuera += '<rect x="340" y="176" width="230" height="74" fill="'+C.edif1+'"/>';
+  fuera += '<rect x="570" y="140" width="260" height="110" fill="'+C.edif3+'"/>';
+  fuera += '<rect x="830" y="168" width="170" height="82" fill="'+C.edif2+'"/>';
+  for(var b=0;b<12;b++){
+    fuera += '<rect x="'+(24+b*80)+'" y="196" width="20" height="24" rx="2" fill="'+C.ventana+'" opacity=".45"/>';
+  }
+  /* Aceras */
+  fuera += '<polygon points="0,250 360,250 30,470 0,470" fill="'+C.acera+'"/>';
+  fuera += '<polygon points="540,250 1000,250 1000,470 790,470" fill="'+C.acera+'"/>';
+  /* Calzada */
+  fuera += '<polygon points="360,250 540,250 790,470 30,470" fill="'+C.asfalto+'"/>';
+  fuera += '<line x1="360" y1="250" x2="30" y2="470" stroke="'+C.bordillo+'" stroke-width="5"/>';
+  fuera += '<line x1="540" y1="250" x2="790" y2="470" stroke="'+C.bordillo+'" stroke-width="5"/>';
+  /* Linea central */
+  var seg=[[262,9],[292,13],[332,19],[384,27],[452,38]], i;
+  for(i=0;i<seg.length;i++){
+    var yy=seg[i][0], hh=seg[i][1], anc=6+i*4, cx=(izqCalzada(yy)+derCalzada(yy))/2;
+    if(cfg.cebra && yy+hh > 330 && yy < 446) continue;
+    fuera += '<rect x="'+(cx-anc/2)+'" y="'+yy+'" width="'+anc+'" height="'+hh+'" fill="'+C.centro+'"/>';
+  }
+  /* Paso de cebra visto de frente */
+  if(cfg.cebra){
+    var bandas=5, yIni=336, yFin=442;
+    for(i=0;i<bandas;i++){
+      var t0=i/(bandas*2-1)*2, t1=t0+1/(bandas*2-1);
+      var ya=yIni+(yFin-yIni)*t0, yb=yIni+(yFin-yIni)*t1;
+      fuera += '<polygon points="'+izqCalzada(ya)+','+ya+' '+derCalzada(ya)+','+ya+' '
+             + derCalzada(yb)+','+yb+' '+izqCalzada(yb)+','+yb+'" fill="'+C.cebra+'" opacity=".95"/>';
+    }
+  }
+  /* Peatones: lo importante de esta vista */
+  if(cfg.id === 'esquina'){
+    fuera += '<polygon points="700,258 1000,258 1000,326 812,326" fill="'+C.asfalto+'"/>';
+    fuera += personaFrente(676, 332, 0.34, C.ropa2, false);
+    fuera += personaFrente(742, 356, 0.38, C.ropa, false);
+  } else {
+    fuera += personaFrente(806, 458, 0.46, C.ropa2, false);
+    fuera += furgoLateral(872, 438, 0.66, true);
+    fuera += personaFrente(742, 428, 0.52, C.ropa, false);
+  }
+
+  s += '<g clip-path="url(#parabrisas)">'+fuera+'</g>';
+
+  /* Interior del coche */
+  s += '<rect x="0" y="0" width="1000" height="46" fill="'+C.interiorOsc+'"/>';
+  s += '<polygon points="0,0 130,0 66,476 0,476" fill="'+C.interior+'"/>';
+  s += '<polygon points="870,0 1000,0 1000,476 934,476" fill="'+C.interior+'"/>';
+  s += '<path d="M0 470 Q500 528 1000 470 L1000 620 L0 620 Z" fill="'+C.interior+'"/>';
+  s += '<path d="M0 470 Q500 528 1000 470" fill="none" stroke="#39424B" stroke-width="4"/>';
+  s += '<circle cx="400" cy="740" r="184" fill="none" stroke="'+C.interiorOsc+'" stroke-width="36"/>';
+  s += '<rect x="150" y="534" width="230" height="64" rx="10" fill="'+C.interiorOsc+'"/>';
+  s += '<circle cx="205" cy="566" r="21" fill="none" stroke="#7E8A95" stroke-width="4"/>';
+  s += '<circle cx="325" cy="566" r="21" fill="none" stroke="#7E8A95" stroke-width="4"/>';
+  /* Retrovisor con los ojos del conductor */
+  s += '<rect x="408" y="6" width="190" height="58" rx="13" fill="'+C.interiorOsc+'"/>';
+  s += '<rect x="418" y="14" width="170" height="42" rx="9" fill="#5C6975"/>';
+  s += '<g fill="#EDF2F7"><ellipse cx="470" cy="35" rx="13" ry="9"/><ellipse cx="536" cy="35" rx="13" ry="9"/></g>';
+  s += '<g fill="#20272E"><circle cx="474" cy="35" r="5"/><circle cx="540" cy="35" r="5"/></g>';
+  /* Marco del parabrisas */
+  s += '<path d="M112 44 H888 L950 470 H50 Z" fill="none" stroke="'+C.interiorOsc+'" stroke-width="10"/>';
+  return s;
+}
+function izqCalzada(y){ return 360 - 330*(y-250)/220; }
+function derCalzada(y){ return 540 + 250*(y-250)/220; }
+
+/* ============================================================
+   CONTENIDO
+   ============================================================ */
+var ICONOS = {
+  semaforo:'<svg viewBox="0 0 48 48"><rect x="14" y="4" width="20" height="34" rx="6" fill="#2B3238"/><circle cx="24" cy="14" r="6" fill="#D24437"/><circle cx="24" cy="28" r="6" fill="#2FA05E"/><rect x="21" y="38" width="6" height="8" fill="#69727C"/></svg>',
+  cebra:'<svg viewBox="0 0 48 48"><rect x="2" y="10" width="44" height="28" rx="3" fill="#525B64"/><rect x="6" y="10" width="6" height="28" fill="#F3F6F9"/><rect x="18" y="10" width="6" height="28" fill="#F3F6F9"/><rect x="30" y="10" width="6" height="28" fill="#F3F6F9"/><rect x="42" y="10" width="4" height="28" fill="#F3F6F9"/></svg>',
+  sinpaso:'<svg viewBox="0 0 48 48"><rect x="2" y="14" width="44" height="20" rx="3" fill="#525B64"/><rect x="3" y="30" width="14" height="10" rx="3" fill="#2E6EB4"/><rect x="31" y="30" width="14" height="10" rx="3" fill="#B7473A"/><path d="M24 40 V8" stroke="#2FA05E" stroke-width="4" stroke-dasharray="5 4" stroke-linecap="round"/></svg>',
+  esquina:'<svg viewBox="0 0 48 48"><path d="M4 14h40v20H4z" fill="#525B64"/><path d="M26 34v12" stroke="#525B64" stroke-width="14"/><path d="M40 24 H30 Q24 24 24 32 V44" fill="none" stroke="#FFFFFF" stroke-width="4" stroke-dasharray="5 4"/><path d="M24 46 l-4-7h8z" fill="#FFFFFF"/></svg>'
+};
+
+var ANGULOS = [
+  { id:'arriba', nombre:'Desde arriba',
+    icono:'<svg viewBox="0 0 40 30"><rect width="40" height="30" rx="4" fill="#525B64"/><rect y="9" width="40" height="13" fill="#3F474F"/><rect x="16" y="9" width="3" height="13" fill="#F3F6F9"/><rect x="22" y="9" width="3" height="13" fill="#F3F6F9"/><circle cx="19" cy="26" r="3" fill="#EFC49F"/></svg>' },
+  { id:'peaton', nombre:'Lo que ves tú',
+    icono:'<svg viewBox="0 0 40 30"><rect width="40" height="30" rx="4" fill="#B7D0E4"/><rect y="14" width="40" height="10" fill="#525B64"/><rect y="24" width="40" height="6" fill="#C6CCD4"/><circle cx="20" cy="9" r="4" fill="#EFC49F"/></svg>' },
+  { id:'conductor', nombre:'Lo que ve el conductor',
+    icono:'<svg viewBox="0 0 40 30"><rect width="40" height="30" rx="4" fill="#B7D0E4"/><path d="M6 4h28l4 18H2z" fill="#7F8994"/><rect y="22" width="40" height="8" fill="#232A31"/><path d="M0 0h7l-3 22H0z" fill="#232A31"/><path d="M40 0h-7l3 22h4z" fill="#232A31"/></svg>' }
+];
+
+var ESCENARIOS = [
+  {
+    id:'semaforo', nombre:'Con semáforo', nota:'Paso de cebra con muñeco rojo y verde', icono:'semaforo',
+    cebra:true, semaforo:true,
+    pasos:[
+      {v:'PARA', t:'Párate en la acera, un paso antes del bordillo. No pises la calzada.'},
+      {v:'MIRA EL MUÑECO', t:'Busca el muñeco del semáforo. Rojo: esperas. Verde: puedes empezar.'},
+      {v:'QUITA EL RUIDO', t:'Un auricular fuera. El móvil al bolsillo. La capucha abajo.'},
+      {v:'MIRA A LOS LADOS', t:'Izquierda, derecha, izquierda otra vez. Aunque tengas verde.'},
+      {v:'COMPRUEBA QUE ESTÁN PARADOS', t:'Mira las ruedas. Si las ruedas se mueven, el coche no está parado.'},
+      {v:'CRUZA RECTO', t:'Anda por las rayas. No corras. Sigue mirando hasta la otra acera.'}
+    ],
+    pies:{
+      arriba:'Los coches se han parado en la línea blanca. Tú cruzas por las rayas, en línea recta, por el camino verde.',
+      peaton:'Esto es lo que ves desde tu acera. El semáforo de peatones está a tu izquierda.',
+      conductor:'Esto es lo que ve el conductor desde su asiento. Fíjate en lo poco que se te ve.'
+    },
+    riesgos:{
+      arriba:[
+        {x:31,y:84,n:'medio',t:'El muñeco verde empieza a parpadear',p:'El verde parpadeando significa que se va a acabar el tiempo. Si empiezas ahora, te pillará en mitad de la calle.',h:'Si parpadea, no empieces. Espera al siguiente verde. Si ya estás cruzando, sigue andando sin correr hasta la acera.'},
+        {x:25.5,y:79,n:'alto',t:'La moto que pasa por el lado de los coches',p:'Los coches están parados, pero una moto puede adelantarlos por el hueco del lado. Va rápida y no la ves hasta el final.',h:'Aunque los coches estén parados, mira el hueco entre los coches y la acera antes de poner el pie.'},
+        {x:76,y:24,n:'alto',t:'El coche del otro carril',p:'El coche de tu carril ha parado. El del otro carril viene detrás y todavía no ha llegado.',h:'Cruza el primer carril y vuelve a mirar antes de pasar la línea del centro. Son dos calles, no una.'},
+        {x:65,y:44,n:'medio',t:'Cruzar por fuera de las rayas',p:'Fuera de las rayas los conductores no te esperan y no te miran.',h:'Pon los pies dentro de las rayas blancas todo el camino. Cruza recto, no en diagonal.'}
+      ],
+      peaton:[
+        {x:23,y:30,n:'medio',t:'Mirar el semáforo equivocado',p:'El semáforo de los coches y el de los peatones son distintos. El verde de los coches no es tu verde.',h:'Tu semáforo es el que tiene un muñeco. Si no ves el muñeco, no es el tuyo.'},
+        {x:25,y:68,n:'alto',t:'El coche que llega despacio',p:'Que un coche vaya despacio no significa que vaya a parar. Puede seguir.',h:'Espera a verlo completamente parado. Las ruedas quietas. Entonces cruzas.'},
+        {x:88,y:62,n:'alto',t:'La furgoneta aparcada tapa la vista',p:'Detrás de un vehículo alto puede venir otro que tú no ves y que no te ve a ti.',h:'Si algo te tapa la vista, cámbiate de sitio hasta que veas la calle entera por los dos lados.'},
+        {x:50,y:96,n:'medio',t:'El móvil y los auriculares',p:'Con auriculares no oyes el coche. Con el móvil no miras la calle. Cruzar necesita los ojos y los oídos.',h:'Antes de cruzar: móvil guardado y un auricular fuera. Lo vuelves a poner en la otra acera.'}
+      ],
+      conductor:[
+        {x:63,y:6,n:'alto',t:'El conductor está mirando otras cosas',p:'El conductor mira los coches, los espejos, los carteles. Puede que no mire hacia ti.',h:'No des por hecho que te ha visto. Busca su cara. Si no le ves la cara, él no te ve a ti.'},
+        {x:93,y:26,n:'alto',t:'El pilar de la ventanilla te tapa',p:'La barra que sujeta el techo del coche es ancha. Una persona entera puede quedar escondida detrás.',h:'No te quedes quieto justo en el borde. Ponte donde el conductor te vea llegar de lejos.'},
+        {x:82,y:58,n:'alto',t:'Detrás de la furgoneta no te ve',p:'Aquí hay un niño esperando al lado de la furgoneta. El conductor solo le ve los pies, y solo si se fija mucho.',h:'Nunca esperes a cruzar pegado a un vehículo aparcado. Ponte delante de él, donde se te vea.'},
+        {x:70,y:63,n:'medio',t:'Desde aquí eres muy pequeño',p:'Tú ves un coche enorme. El conductor te ve así de pequeño, y solo durante un segundo.',h:'Ropa clara o reflectante, y el brazo levantado antes de cruzar. Ayuda a que te vean.'}
+      ]
+    }
+  },
+  {
+    id:'cebra', nombre:'Sin semáforo', nota:'Paso de cebra, tú decides cuándo', icono:'cebra',
+    cebra:true, semaforo:false,
+    pasos:[
+      {v:'PARA', t:'Párate en la acera, un paso antes del bordillo.'},
+      {v:'QUITA EL RUIDO', t:'Un auricular fuera. El móvil al bolsillo.'},
+      {v:'MIRA A LOS LADOS', t:'Izquierda, derecha, izquierda otra vez. Sin prisa.'},
+      {v:'MIRA LA CARA DEL CONDUCTOR', t:'Busca sus ojos. Si no le ves la cara, él no te ve a ti.'},
+      {v:'ESPERA A QUE PARE DEL TODO', t:'Las dos direcciones paradas. Las ruedas quietas.'},
+      {v:'CRUZA RECTO', t:'Anda por las rayas. Sigue mirando hasta la otra acera.'}
+    ],
+    pies:{
+      arriba:'Aquí no hay semáforo. Decides tú. El coche azul ha parado; el rojo todavía viene.',
+      peaton:'Un coche se acerca por tu izquierda y otro viene por detrás de él.',
+      conductor:'El conductor se acerca al paso de cebra. Tiene que verte antes de llegar.'
+    },
+    riesgos:{
+      arriba:[
+        {x:84,y:24,n:'alto',t:'El coche que todavía no ha parado',p:'Un carril parado no es la calle parada. El otro carril sigue con coches en marcha.',h:'Espera a que paren los dos sentidos. Mira otra vez al llegar a la línea del centro.'},
+        {x:27,y:55,n:'alto',t:'Frenar no es estar parado',p:'Un coche que frena todavía se mueve, y a veces el conductor cambia de idea y sigue.',h:'Cuenta hasta dos con el coche parado antes de poner el pie en la calzada.'},
+        {x:16,y:80,n:'medio',t:'Bicis y patinetes por el borde',p:'Van en silencio y muchas veces no se paran en el paso de cebra.',h:'Mira también el carril bici y el borde de la acera antes de salir.'},
+        {x:50,y:30,n:'medio',t:'Cruzar corriendo',p:'Corriendo puedes tropezar, y el conductor no puede calcular por dónde vas a ir.',h:'Anda deprisa, pero anda. Correr no es más seguro.'}
+      ],
+      peaton:[
+        {x:30,y:70,n:'alto',t:'No le ves la cara al conductor',p:'Con reflejos en el cristal, de noche o con el sol de frente, puede que no distingas si te está mirando.',h:'Si no le ves la cara, no cruces. Espera a que el coche pare y le veas.'},
+        {x:62,y:66,n:'alto',t:'El coche que adelanta al que ha parado',p:'El coche de detrás no sabe por qué ha frenado el primero y puede adelantarlo justo por el paso.',h:'Al salir de detrás del coche parado, para otra vez y mira. Es el punto donde más atropellos hay.'},
+        {x:76,y:50,n:'medio',t:'El coche del fondo va más rápido de lo que parece',p:'Un coche lejano parece lento. Si va rápido, llega mucho antes de lo que crees.',h:'Si dudas, no cruzas. Esperar diez segundos no cuesta nada.'},
+        {x:20,y:45,n:'medio',t:'La señal azul no obliga a los coches a parar antes',p:'La señal dice dónde está el paso, no que los coches ya estén parados.',h:'La señal te dice dónde cruzar. Quién decide cuándo cruzar eres tú, después de mirar.'}
+      ],
+      conductor:[
+        {x:63,y:6,n:'alto',t:'Te ve tarde si sales de golpe',p:'Un conductor necesita ver, decidir y frenar. A 50 km/h el coche recorre casi 30 metros mientras hace todo eso.',h:'Ponte en el borde y quédate quieto y visible unos segundos antes de cruzar. Dale tiempo a verte.'},
+        {x:30,y:62,n:'alto',t:'El coche de detrás no te ve',p:'El primer coche para y te tapa. El de detrás no sabe que estás ahí.',h:'Cuando pases por delante del coche parado, para y asómate despacio antes de seguir.'},
+        {x:93,y:26,n:'medio',t:'Sol, lluvia y cristal sucio',p:'Con el sol de frente o con lluvia, el conductor ve mucho peor de lo que crees.',h:'Con mal tiempo o de noche, espera más y ponte donde haya luz.'},
+        {x:70,y:63,n:'medio',t:'Que te salude no es que hayas mirado',p:'A veces un conductor te hace un gesto con la mano para que pases. Solo te está hablando de su coche.',h:'Da las gracias, pero mira igual los otros carriles antes de cruzar.'}
+      ]
+    }
+  },
+  {
+    id:'sinpaso', nombre:'Sin paso de peatones', nota:'Calle con coches aparcados', icono:'sinpaso',
+    cebra:false, semaforo:false,
+    pasos:[
+      {v:'BUSCA UN PASO', t:'Primero busca un paso de peatones cerca. Merece la pena andar un poco más.'},
+      {v:'ELIGE UN SITIO ABIERTO', t:'Si no hay paso, elige un sitio donde veas lejos por los dos lados. Nunca en una curva.'},
+      {v:'ASÓMATE POCO A POCO', t:'Si hay coches aparcados, avanza hasta el borde del coche y para otra vez.'},
+      {v:'MIRA Y ESCUCHA', t:'Izquierda, derecha, izquierda. Escucha si viene algo que no ves.'},
+      {v:'ESPERA A QUE NO VENGA NADIE', t:'Aquí nadie va a pararse por ti. Necesitas la calle vacía.'},
+      {v:'CRUZA RECTO Y SIN PARAR', t:'Por el camino más corto, en línea recta. Sin volver atrás a mitad.'}
+    ],
+    pies:{
+      arriba:'No hay paso de peatones. Sales de un hueco entre dos coches aparcados: el sitio con menos visibilidad de la calle.',
+      peaton:'Desde aquí la furgoneta te tapa media calle. No puedes saber lo que viene.',
+      conductor:'El conductor ve una fila de coches aparcados. A ti no te ve hasta que sales.'
+    },
+    riesgos:{
+      arriba:[
+        {x:30,y:62,n:'alto',t:'Los coches aparcados te tapan a ti',p:'Tú no ves la calle y los conductores no te ven a ti. Los dos estáis ciegos a la vez.',h:'Avanza hasta la línea del morro de los coches, para, y desde ahí mira. No salgas de golpe.'},
+        {x:93,y:76,n:'alto',t:'La salida del garaje',p:'De un garaje salen coches marcha atrás y cruzando la acera. El conductor mira la calle, no la acera.',h:'Al pasar por delante de un garaje, mira si hay luces encendidas o ruido de motor. Pasa por fuera.'},
+        {x:56,y:30,n:'medio',t:'Cruzar en diagonal',p:'En diagonal el camino es más largo y pasas más tiempo en la calzada.',h:'Cruza siempre perpendicular, por el camino más corto.'},
+        {x:68,y:62,n:'medio',t:'Un coche aparcado puede arrancar',p:'Un coche parado con el motor encendido está a punto de moverse.',h:'Mira las luces traseras y las ruedas delanteras. Si están giradas, va a salir.'}
+      ],
+      peaton:[
+        {x:21,y:65,n:'alto',t:'Media calle escondida',p:'Detrás de la furgoneta puede venir un coche a la velocidad normal de la calle. No lo verás hasta que esté encima.',h:'No cruces desde aquí. Anda hasta un sitio donde veas la calle entera.'},
+        {x:78,y:68,n:'alto',t:'Coche aparcado a punto de salir',p:'Si sale marcha atrás, el conductor mira hacia atrás y no hacia delante, donde estás tú.',h:'Pasa por detrás a distancia, o espera a que termine la maniobra.'},
+        {x:13,y:88,n:'medio',t:'Mira por debajo de los coches',p:'Por debajo de los coches aparcados se ven las ruedas de lo que viene. Es un buen truco.',h:'Agáchate un poco y mira las ruedas. Si ves ruedas moviéndose, viene un coche.'},
+        {x:50,y:45,n:'medio',t:'La calle parece vacía',p:'Una calle vacía invita a cruzar sin mirar. Es cuando pasan los sustos.',h:'Vacía o llena, siempre los mismos pasos, siempre en el mismo orden.'}
+      ],
+      conductor:[
+        {x:82,y:58,n:'alto',t:'Apareces de repente',p:'Para el conductor sales de la nada, entre dos coches. No le da tiempo a frenar.',h:'Sal despacio hasta el borde y quédate quieto un momento. Que te vea antes de que empieces a andar.'},
+        {x:63,y:6,n:'alto',t:'Va mirando lejos, no al lado',p:'Circulando por una calle, el conductor mira hacia delante, no a los huecos entre coches aparcados.',h:'Cruza donde el conductor te espere: en un paso de peatones o en una esquina.'},
+        {x:70,y:63,n:'medio',t:'Si eres bajito, se te ve menos',p:'Un niño detrás de un coche aparcado desaparece por completo desde el asiento del conductor.',h:'Cuanto más bajito, más hay que salir al descubierto antes de cruzar.'},
+        {x:93,y:26,n:'medio',t:'Detrás viene otro coche',p:'Aunque el primero te vea y frene, el de detrás puede no llegar a tiempo.',h:'Después de que pase un coche, mira otra vez. Casi siempre viene otro.'}
+      ]
+    }
+  },
+  {
+    id:'esquina', nombre:'Esquina con giros', nota:'Coches que giran hacia tu paso', icono:'esquina',
+    cebra:true, semaforo:false, esquina:true,
+    pasos:[
+      {v:'PARA ANTES DE LA ESQUINA', t:'Párate separado del bordillo, no justo en el borde.'},
+      {v:'MIRA TAMBIÉN HACIA ATRÁS', t:'En una esquina los coches giran. Pueden venir desde detrás de ti.'},
+      {v:'BUSCA EL INTERMITENTE', t:'La luz naranja que parpadea dice hacia dónde va a girar. Muchos no la ponen.'},
+      {v:'MIRA LA CARA DEL CONDUCTOR', t:'El que gira mira los coches que vienen, no el paso. Asegúrate de que te ve.'},
+      {v:'ESPERA A QUE TERMINE EL GIRO', t:'Deja que el coche pase del todo. No cruces por delante de un coche girando.'},
+      {v:'CRUZA RECTO', t:'Cruza la boca de la calle en línea recta, mirando a los dos lados.'}
+    ],
+    pies:{
+      arriba:'El coche rojo va a girar y va a pasar justo por encima del sitio donde tú vas a cruzar.',
+      peaton:'El coche viene de frente, pero va a girar hacia tu derecha, hacia donde tú cruzas.',
+      conductor:'Al girar, el conductor mira los coches que vienen de frente. El paso queda fuera de su mirada.'
+    },
+    riesgos:{
+      arriba:[
+        {x:64,y:55,n:'alto',t:'El coche que gira viene desde detrás de ti',p:'Miras a izquierda y derecha, pero el coche que gira se te acerca desde atrás. No está donde lo buscas.',h:'En las esquinas, mira también hacia atrás por encima del hombro antes de poner el pie.'},
+        {x:84,y:62,n:'alto',t:'El coche gira sin dejar de mirar al otro lado',p:'Mientras gira, el conductor está mirando los coches que vienen de frente para no chocar.',h:'Espera a que el coche haya terminado el giro. Nunca cruces por delante de un coche que está girando.'},
+        {x:30,y:26,n:'medio',t:'La furgoneta grande tapa la vista',p:'Un vehículo alto esconde por completo lo que viene detrás de él. En una esquina esconde además a los coches que van a girar.',h:'Si un vehículo grande te tapa la vista, muévete hasta ver la calle entera antes de cruzar.'},
+        {x:54,y:93,n:'medio',t:'Esperar pegado al bordillo',p:'Los camiones y autobuses, al girar, pasan las ruedas de atrás muy cerca del bordillo.',h:'Espera un paso hacia atrás. El bordillo no es un sitio seguro para esperar.'}
+      ],
+      peaton:[
+        {x:43,y:62,n:'alto',t:'Viene de frente pero va a girar',p:'Un coche que viene de frente puede girar hacia el sitio por donde tú vas a cruzar.',h:'No mires solo por dónde viene: mira hacia dónde apuntan sus ruedas delanteras.'},
+        {x:54,y:72,n:'medio',t:'El intermitente puede mentir',p:'Hay conductores que no lo ponen, o lo dejan puesto de un giro anterior.',h:'El intermitente es una pista, no una garantía. Lo que manda son las ruedas y que el coche esté parado.'},
+        {x:15,y:68,n:'alto',t:'Las ruedas de atrás del camión',p:'Cuando un vehículo largo gira, las ruedas de atrás no siguen el mismo camino que las de delante: van por dentro, más cerca de la acera.',h:'Con camiones y autobuses, sepárate mucho más de lo que crees que hace falta.'},
+        {x:81,y:48,n:'medio',t:'La calle de al lado',p:'En una esquina hay más de una calle. Los coches pueden venir de tres sitios distintos.',h:'Cuenta las calles antes de cruzar y mira una por una.'}
+      ],
+      conductor:[
+        {x:63,y:6,n:'alto',t:'Mira a los coches, no al paso',p:'Para girar, el conductor busca un hueco entre los coches que vienen. Su atención está en la calzada, no en la acera.',h:'Espera a que te mire. Si acelera para meterse en el hueco, no va a mirarte.'},
+        {x:8,y:26,n:'alto',t:'El pilar izquierdo tapa la esquina entera',p:'Al girar, la esquina hacia la que gira queda justo detrás de la barra del techo.',h:'Nunca cruces por delante de un coche que ya ha empezado a girar.'},
+        {x:14,y:42,n:'medio',t:'Los espejos no lo ven todo',p:'Hay zonas alrededor del coche que no se ven ni por los espejos ni por las ventanillas.',h:'Si estás muy cerca del lateral de un vehículo, no te ve nadie. Sepárate.'},
+        {x:72,y:50,n:'medio',t:'Aquí hay dos peatones',p:'El conductor puede ver a uno y no ver al otro, y arrancar pensando que ya han pasado todos.',h:'Cruza cuando el coche esté parado del todo, no cuando pase el de delante de ti.'}
+      ]
+    }
+  }
+];
+
+var PREGUNTAS = [
+  {p:'El muñeco está en verde. Un coche viene deprisa y no frena.', ok:'espero', icono:'verde',
+   bien:'Muy bien. El verde da permiso, pero no para los coches. Si el coche no para, tú no cruzas.',
+   mal:'Cuidado. El verde no para los coches. Si ves que no frena, esperas.'},
+  {p:'El muñeco está en verde y todos los coches están parados con las ruedas quietas.', ok:'cruzo', icono:'verde',
+   bien:'Correcto. Verde, coches parados y tú mirando: se puede cruzar.',
+   mal:'Aquí sí se puede cruzar: tienes verde y los coches están parados. Cruza andando y mirando.'},
+  {p:'El muñeco verde empieza a parpadear y tú todavía estás en la acera.', ok:'espero', icono:'parpadeo',
+   bien:'Eso es. Parpadeando ya no da tiempo. Esperas al siguiente verde.',
+   mal:'Si parpadea, no empieces a cruzar. Se va a poner rojo antes de que llegues.'},
+  {p:'En un paso de cebra, el coche ha parado y el conductor te mira a los ojos.', ok:'cruzo', icono:'ojos',
+   bien:'Bien. Coche parado y conductor mirándote: es el momento de cruzar.',
+   mal:'Aquí sí. El coche está parado y te ha visto. Cruza andando, sin correr.'},
+  {p:'Quieres cruzar entre dos coches aparcados. No viene ninguno.', ok:'espero', icono:'aparcados',
+   bien:'Muy bien. Entre coches aparcados no se ve nada. Busca un sitio abierto o un paso.',
+   mal:'Entre coches aparcados no puedes ver lo que viene ni te ven a ti. Busca otro sitio.'},
+  {p:'Un coche ha parado en el paso de cebra, pero por el otro carril viene otro.', ok:'espero', icono:'doble',
+   bien:'Exacto. Hay que esperar a que paren los dos sentidos.',
+   mal:'Falta el otro carril. Un carril parado no es la calle parada.'},
+  {p:'Estás en la esquina. Un coche viene de frente con el intermitente puesto hacia tu lado.', ok:'espero', icono:'giro',
+   bien:'Bien pensado. Va a girar por donde tú cruzas. Le dejas pasar.',
+   mal:'Ese coche va a girar justo por tu paso. Espera a que termine el giro.'},
+  {p:'Vas con auriculares puestos y la música alta. El semáforo se pone verde.', ok:'espero', icono:'auriculares',
+   bien:'Muy bien. Primero te quitas un auricular, después cruzas.',
+   mal:'Antes de cruzar, un auricular fuera. Necesitas oír la calle.'},
+  {p:'Un autobús parado te tapa la vista de la calle. Tienes prisa.', ok:'espero', icono:'bus',
+   bien:'Correcto. Si algo te tapa la vista, no se cruza. La prisa no cambia nada.',
+   mal:'Con la vista tapada no se cruza nunca, aunque tengas prisa.'},
+  {p:'Estás en un paso de cebra. La calle está vacía por los dos lados y ves lejos.', ok:'cruzo', icono:'vacia',
+   bien:'Bien. Has mirado, ves lejos y no viene nadie: puedes cruzar.',
+   mal:'Aquí sí se puede: has mirado y no viene nadie. Cruza recto y mirando.'}
+];
+
+var PICTOS = {
+  verde:'<svg viewBox="0 0 100 100"><rect x="28" y="6" width="44" height="72" rx="12" fill="#2B3238"/><circle cx="50" cy="28" r="13" fill="#3A2320"/><circle cx="50" cy="58" r="13" fill="#2FA05E"/><rect x="45" y="78" width="10" height="18" fill="#69727C"/></svg>',
+  parpadeo:'<svg viewBox="0 0 100 100"><rect x="28" y="6" width="44" height="72" rx="12" fill="#2B3238"/><circle cx="50" cy="28" r="13" fill="#3A2320"/><circle cx="50" cy="58" r="13" fill="#2FA05E" opacity=".45"/><rect x="45" y="78" width="10" height="18" fill="#69727C"/><path d="M78 40 l12-8M78 58 l12 8M82 49 h14" stroke="#E39B12" stroke-width="5" stroke-linecap="round"/></svg>',
+  ojos:'<svg viewBox="0 0 100 100"><rect x="8" y="30" width="84" height="40" rx="12" fill="#5C6975"/><ellipse cx="35" cy="50" rx="14" ry="10" fill="#EDF2F7"/><ellipse cx="67" cy="50" rx="14" ry="10" fill="#EDF2F7"/><circle cx="39" cy="50" r="6" fill="#20272E"/><circle cx="71" cy="50" r="6" fill="#20272E"/></svg>',
+  aparcados:'<svg viewBox="0 0 100 100"><rect x="0" y="26" width="100" height="30" fill="#525B64"/><rect x="2" y="56" width="34" height="20" rx="6" fill="#2E6EB4"/><rect x="64" y="56" width="34" height="20" rx="6" fill="#B7473A"/><path d="M50 92 V16" stroke="#D24437" stroke-width="6" stroke-dasharray="8 6" stroke-linecap="round"/></svg>',
+  doble:'<svg viewBox="0 0 100 100"><rect x="0" y="20" width="100" height="60" fill="#525B64"/><line x1="0" y1="50" x2="100" y2="50" stroke="#E8C64A" stroke-width="4" stroke-dasharray="10 8"/><rect x="8" y="56" width="36" height="18" rx="6" fill="#2E6EB4"/><rect x="56" y="26" width="36" height="18" rx="6" fill="#B7473A"/><path d="M50 26 l-10 9h20z" fill="#fff"/></svg>',
+  giro:'<svg viewBox="0 0 100 100"><rect x="0" y="24" width="100" height="52" fill="#525B64"/><rect x="30" y="40" width="40" height="20" rx="7" fill="#B7473A"/><path d="M70 50 H84 Q92 50 92 60 V88" fill="none" stroke="#fff" stroke-width="5" stroke-dasharray="7 6"/><path d="M92 92 l-6-10h12z" fill="#fff"/></svg>',
+  auriculares:'<svg viewBox="0 0 100 100"><circle cx="50" cy="52" r="24" fill="#EFC49F"/><path d="M20 52a30 30 0 0160 0" fill="none" stroke="#20272E" stroke-width="9"/><rect x="12" y="48" width="16" height="26" rx="7" fill="#20272E"/><rect x="72" y="48" width="16" height="26" rx="7" fill="#20272E"/><path d="M88 20 q10 8 0 16M78 14 q16 14 0 28" stroke="#E39B12" stroke-width="4" fill="none" stroke-linecap="round"/></svg>',
+  bus:'<svg viewBox="0 0 100 100"><rect x="8" y="20" width="84" height="52" rx="9" fill="#B7473A"/><rect x="16" y="28" width="24" height="20" rx="4" fill="#CBDCEA"/><rect x="46" y="28" width="24" height="20" rx="4" fill="#CBDCEA"/><circle cx="28" cy="76" r="10" fill="#232A31"/><circle cx="74" cy="76" r="10" fill="#232A31"/></svg>',
+  vacia:'<svg viewBox="0 0 100 100"><rect x="0" y="26" width="100" height="48" fill="#525B64"/><rect x="24" y="26" width="9" height="48" fill="#F3F6F9"/><rect x="46" y="26" width="9" height="48" fill="#F3F6F9"/><rect x="68" y="26" width="9" height="48" fill="#F3F6F9"/><circle cx="50" cy="12" r="8" fill="#2FA05E"/></svg>'
+};
+
+/* ============================================================
+   APLICACION
+   ============================================================ */
+var estado = { esc:'semaforo', vista:'arriba', riesgo:null, paso:-1 };
+var practica = { i:0, acertadas:0, respondidas:0, contestada:false };
+
+var $ = function(id){ return document.getElementById(id); };
+
+function escActual(){
+  for(var i=0;i<ESCENARIOS.length;i++){ if(ESCENARIOS[i].id===estado.esc) return ESCENARIOS[i]; }
+  return ESCENARIOS[0];
+}
+function riesgosActuales(){ return escActual().riesgos[estado.vista] || []; }
+function nombreVista(){
+  for(var i=0;i<ANGULOS.length;i++){ if(ANGULOS[i].id===estado.vista) return ANGULOS[i].nombre; }
+  return '';
+}
+
+/* ---------- Selector de situacion ---------- */
+function pintarEscenarios(){
+  var cont = $('escenarios'); cont.innerHTML = '';
+  ESCENARIOS.forEach(function(e){
+    var b = document.createElement('button');
+    b.className = 'escenario';
+    b.type = 'button';
+    b.setAttribute('aria-pressed', e.id===estado.esc ? 'true':'false');
+    b.innerHTML = '<span class="icono" aria-hidden="true">'+ICONOS[e.icono]+'</span>'
+      + '<span><span class="nombre">'+e.nombre+'</span><span class="nota">'+e.nota+'</span></span>';
+    b.addEventListener('click', function(){
+      estado.esc = e.id; estado.riesgo = null; estado.paso = -1;
+      pintarTodo();
+    });
+    cont.appendChild(b);
+  });
+}
+
+/* ---------- Selector de angulo ---------- */
+function pintarAngulos(){
+  var cont = $('angulos'); cont.innerHTML = '';
+  ANGULOS.forEach(function(a){
+    var b = document.createElement('button');
+    b.className = 'angulo';
+    b.type = 'button';
+    b.setAttribute('aria-pressed', a.id===estado.vista ? 'true':'false');
+    b.innerHTML = '<span aria-hidden="true">'+a.icono+'</span>'+a.nombre;
+    b.addEventListener('click', function(){
+      estado.vista = a.id; estado.riesgo = null;
+      pintarTodo();
+    });
+    cont.appendChild(b);
+  });
+}
+
+/* ---------- Escena y chinchetas ---------- */
+function pintarEscena(){
+  var e = escActual();
+  var cfg = { id:e.id, cebra:!!e.cebra, semaforo:!!e.semaforo, esquina:!!e.esquina };
+  var dibujo = estado.vista==='arriba' ? vistaArriba(cfg)
+             : estado.vista==='peaton' ? vistaPeaton(cfg)
+             : vistaConductor(cfg);
+  var cont = $('escena');
+  cont.innerHTML = '<svg viewBox="0 0 1000 620" preserveAspectRatio="xMidYMid meet" role="img" aria-label="'
+    + e.nombre + '. ' + nombreVista() + '. ' + e.pies[estado.vista] + '">' + dibujo + '</svg>';
+
+  riesgosActuales().forEach(function(r, i){
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'chincheta ' + (r.n==='alto' ? 'alto' : 'medio');
+    b.style.left = r.x + '%';
+    b.style.top = r.y + '%';
+    b.textContent = (i+1);
+    b.setAttribute('aria-pressed', estado.riesgo===i ? 'true':'false');
+    b.setAttribute('aria-label', 'Punto de riesgo ' + (i+1) + ': ' + r.t);
+    b.addEventListener('click', function(){
+      estado.riesgo = (estado.riesgo===i) ? null : i;
+      pintarEscena(); pintarRiesgos();
+    });
+    cont.appendChild(b);
+  });
+
+  $('titulo-escena').textContent = nombreVista();
+  $('pie-escena').innerHTML = '<b>' + e.nombre + '.</b> ' + e.pies[estado.vista];
+}
+
+/* ---------- Pasos ---------- */
+function pintarPasos(){
+  var lista = $('pasos'); lista.innerHTML = '';
+  escActual().pasos.forEach(function(p, i){
+    var li = document.createElement('li');
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'paso';
+    b.setAttribute('aria-pressed', estado.paso===i ? 'true':'false');
+    b.innerHTML = '<span class="num" aria-hidden="true">'+(i+1)+'</span>'
+      + '<span><span class="verbo">'+p.v+'</span><span class="texto">'+p.t+'</span></span>';
+    b.addEventListener('click', function(){
+      estado.paso = (estado.paso===i) ? -1 : i;
+      pintarPasos();
+    });
+    li.appendChild(b);
+    lista.appendChild(li);
+  });
+}
+
+/* ---------- Riesgos ---------- */
+function pintarRiesgos(){
+  var rs = riesgosActuales();
+  var lista = $('lista-riesgos'); lista.innerHTML = '';
+  $('contador-riesgos').textContent = rs.length + ' en esta vista';
+
+  rs.forEach(function(r, i){
+    var li = document.createElement('li');
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'riesgo-btn';
+    b.setAttribute('aria-pressed', estado.riesgo===i ? 'true':'false');
+    b.innerHTML = '<span class="marca-num '+(r.n==='alto'?'alto':'medio')+'" aria-hidden="true">'+(i+1)+'</span>'
+      + '<span class="t">'+r.t+'</span>';
+    b.addEventListener('click', function(){
+      estado.riesgo = (estado.riesgo===i) ? null : i;
+      pintarEscena(); pintarRiesgos();
+    });
+    li.appendChild(b);
+    lista.appendChild(li);
+  });
+
+  var d = $('detalle');
+  if(estado.riesgo === null || !rs[estado.riesgo]){
+    d.innerHTML = '<p class="vacio">Toca un número del dibujo o de la lista para ver qué pasa en ese punto y qué hay que hacer.</p>';
+    return;
+  }
+  var r = rs[estado.riesgo];
+  d.innerHTML = ''
+    + '<div class="cabeza"><span class="etiqueta '+(r.n==='alto'?'alto':'medio')+'">'
+    +   (r.n==='alto' ? 'Riesgo alto' : 'Atención') + '</span></div>'
+    + '<h3>'+(estado.riesgo+1)+'. '+r.t+'</h3>'
+    + '<div class="bloque pasa"><p class="rotulo">Qué pasa</p><p>'+r.p+'</p></div>'
+    + '<div class="bloque hacer"><p class="rotulo">Qué haces tú</p><p>'+r.h+'</p></div>';
+}
+
+function pintarTodo(){
+  pintarEscenarios(); pintarAngulos(); pintarEscena(); pintarPasos(); pintarRiesgos();
+}
+
+/* ---------- Practica ---------- */
+function pintarPregunta(){
+  var q = PREGUNTAS[practica.i];
+  $('picto-pregunta').innerHTML = PICTOS[q.icono] || '';
+  $('texto-pregunta').textContent = q.p;
+  $('veredicto').innerHTML = '';
+  $('btn-cruzo').disabled = false;
+  $('btn-espero').disabled = false;
+  $('btn-cruzo').classList.remove('elegida');
+  $('btn-espero').classList.remove('elegida');
+  practica.contestada = false;
+  $('marcador').textContent = 'Situación ' + (practica.i+1) + ' de ' + PREGUNTAS.length
+    + (practica.respondidas ? '  ·  ' + practica.acertadas + ' de ' + practica.respondidas + ' bien' : '');
+}
+function responder(elegida){
+  if(practica.contestada) return;
+  var q = PREGUNTAS[practica.i];
+  var bien = (elegida === q.ok);
+  practica.contestada = true;
+  practica.respondidas++;
+  if(bien) practica.acertadas++;
+  $('btn-cruzo').disabled = true;
+  $('btn-espero').disabled = true;
+  $(elegida === 'cruzo' ? 'btn-cruzo' : 'btn-espero').classList.add('elegida');
+  $('veredicto').innerHTML = '<div class="veredicto '+(bien?'bien':'mal')+'">'
+    + '<p class="titulo">'+(bien ? 'Correcto' : 'La respuesta segura era: ' + (q.ok==='cruzo'?'Cruzo':'Espero'))+'</p>'
+    + '<p>'+(bien ? q.bien : q.mal)+'</p></div>';
+  $('marcador').textContent = 'Situación ' + (practica.i+1) + ' de ' + PREGUNTAS.length
+    + '  ·  ' + practica.acertadas + ' de ' + practica.respondidas + ' bien';
+}
+
+/* ---------- Ajustes ---------- */
+function guardar(clave, valor){ try{ localStorage.setItem(clave, valor); }catch(e){} }
+function leer(clave){ try{ return localStorage.getItem(clave); }catch(e){ return null; } }
+
+function aplicarCalma(activo){
+  document.body.classList.toggle('calma', activo);
+  document.documentElement.style.setProperty('--escena-saturacion', activo ? '.55' : '1');
+  $('btn-calma').setAttribute('aria-pressed', activo ? 'true':'false');
+  guardar('calma', activo ? '1':'0');
+}
+function aplicarTema(oscuro){
+  document.documentElement.setAttribute('data-theme', oscuro ? 'dark':'light');
+  $('btn-tema').setAttribute('aria-pressed', oscuro ? 'true':'false');
+  guardar('tema', oscuro ? 'dark':'light');
+}
+
+function iniciar(){
+  pintarTodo();
+  pintarPregunta();
+
+  $('btn-calma').addEventListener('click', function(){
+    aplicarCalma(this.getAttribute('aria-pressed') !== 'true');
+  });
+  $('btn-riesgos').addEventListener('click', function(){
+    var ver = this.getAttribute('aria-pressed') !== 'true';
+    this.setAttribute('aria-pressed', ver ? 'true':'false');
+    document.body.classList.toggle('sin-riesgos', !ver);
+  });
+  $('btn-tema').addEventListener('click', function(){
+    aplicarTema(this.getAttribute('aria-pressed') !== 'true');
+  });
+
+  if(document.documentElement.requestFullscreen){
+    var bf = document.createElement('button');
+    bf.className = 'btn'; bf.type = 'button';
+    bf.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>Pantalla completa';
+    bf.addEventListener('click', function(){
+      if(document.fullscreenElement){ document.exitFullscreen(); }
+      else { document.documentElement.requestFullscreen(); }
+    });
+    document.querySelector('.ajustes').appendChild(bf);
+  }
+
+  $('btn-cruzo').addEventListener('click', function(){ responder('cruzo'); });
+  $('btn-espero').addEventListener('click', function(){ responder('espero'); });
+  $('btn-siguiente').addEventListener('click', function(){
+    practica.i = (practica.i + 1) % PREGUNTAS.length;
+    pintarPregunta();
+    $('texto-pregunta').scrollIntoView({block:'center'});
+  });
+
+  document.addEventListener('keydown', function(ev){
+    if(ev.target !== document.body) return;
+    var i = ANGULOS.map(function(a){return a.id;}).indexOf(estado.vista);
+    if(ev.key === 'ArrowRight'){ estado.vista = ANGULOS[(i+1)%ANGULOS.length].id; estado.riesgo=null; pintarTodo(); }
+    if(ev.key === 'ArrowLeft'){ estado.vista = ANGULOS[(i+2)%ANGULOS.length].id; estado.riesgo=null; pintarTodo(); }
+    if(ev.key === 'Escape' && estado.riesgo !== null){ estado.riesgo = null; pintarEscena(); pintarRiesgos(); }
+  });
+
+  if(leer('calma') === '1') aplicarCalma(true);
+  var tema = leer('tema');
+  if(tema === 'dark' || tema === 'light') aplicarTema(tema === 'dark');
+}
+
+if(document.readyState === 'loading'){ document.addEventListener('DOMContentLoaded', iniciar); }
+else { iniciar(); }
+
+})();
+</script>
+</body>
+</html>
